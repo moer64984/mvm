@@ -1,0 +1,1984 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《军团要塞2》曼恩 vs. 机器（MvM）服役之旅结算奖励模拟器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #1a1714;
+      --bg-panel: #2d2721;
+      --bg-dark: #211c18;
+      --border-metal: #4d4338;
+      --text-cream: #ece3cc;
+      --text-muted: #a69982;
+      --tf-strange: #CF6A32;
+      --tf-unique: #FFD700;
+      --tf-aussie: #F5C542;
+      --tf-spec: #8650AC;
+      --tf-pro: #E4AE39;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(207, 106, 50, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 82% 100%, rgba(245, 197, 66, 0.07) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 2px, transparent 2px, transparent 8px);
+      color: var(--text-cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .mann-panel {
+      background: linear-gradient(180deg, #332c25 0%, #27221c 100%);
+      border: 2px solid var(--border-metal);
+      box-shadow: inset 0 1px 0 rgba(255, 245, 220, 0.08), 0 6px 18px rgba(0, 0, 0, 0.45);
+      border-radius: 10px;
+    }
+
+    .mann-panel-dark {
+      background: linear-gradient(180deg, #221d19 0%, #1b1714 100%);
+      border: 2px solid #3d352c;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+      border-radius: 10px;
+    }
+
+    .mann-btn {
+      background: linear-gradient(180deg, #4b4238 0%, #362f28 100%);
+      border: 2px solid #685c4e;
+      color: var(--text-cream);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 0 #1f1b17;
+      transition: all 0.12s ease;
+    }
+    .mann-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #5a4f43 0%, #433a31 100%);
+      border-color: #827362;
+      transform: translateY(-1px);
+    }
+    .mann-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1f1b17;
+    }
+    .mann-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .mann-btn-primary {
+      background: linear-gradient(180deg, #dc7c40 0%, #a94e1d 100%);
+      border: 2px solid #f2a26b;
+      color: #fff9ee;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 0 #5e290c, 0 6px 16px rgba(207, 106, 50, 0.3);
+      transition: all 0.12s ease;
+    }
+    .mann-btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #e8894c 0%, #ba5722 100%);
+      transform: translateY(-1px);
+    }
+    .mann-btn-primary:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #5e290c;
+    }
+    .mann-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .mann-btn-gold {
+      background: linear-gradient(180deg, #f5c542 0%, #b88212 100%);
+      border: 2px solid #ffe88a;
+      color: #211502;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #664504;
+      transition: all 0.12s ease;
+    }
+    .mann-btn-gold:hover:not(:disabled) {
+      background: linear-gradient(180deg, #ffd45c 0%, #cc9218 100%);
+      transform: translateY(-1px);
+    }
+    .mann-btn-gold:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #664504;
+    }
+    .mann-btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .australium-card {
+      background: linear-gradient(135deg, #544012 0%, #2c2108 45%, #634a14 100%);
+      border: 2px solid #F5C542 !important;
+      box-shadow: 0 0 18px rgba(245, 197, 66, 0.38), inset 0 0 14px rgba(255, 224, 102, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .australium-card::after {
+      content: "";
+      position: absolute;
+      top: -50%; left: -120%;
+      width: 70%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 245, 190, 0.45), transparent);
+      transform: rotate(25deg);
+      animation: sheenSweep 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .golden-pan-card {
+      background: linear-gradient(135deg, #8f6608 0%, #3d2a02 38%, #c28d0c 75%, #ffe67a 100%);
+      border: 2px solid #fff5ad !important;
+      box-shadow: 0 0 28px rgba(255, 225, 80, 0.8), 0 0 55px rgba(255, 190, 20, 0.42), inset 0 0 22px rgba(255, 245, 175, 0.45);
+      position: relative;
+      overflow: hidden;
+      animation: panPulse 1.9s infinite alternate ease-in-out;
+    }
+    .golden-pan-card::after {
+      content: "";
+      position: absolute;
+      top: -50%; left: -120%;
+      width: 80%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      transform: rotate(25deg);
+      animation: sheenSweep 1.7s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes sheenSweep {
+      0% { left: -120%; }
+      45% { left: 165%; }
+      100% { left: 165%; }
+    }
+    @keyframes panPulse {
+      0% { box-shadow: 0 0 22px rgba(255, 225, 80, 0.65), 0 0 42px rgba(255, 190, 20, 0.35); }
+      100% { box-shadow: 0 0 38px rgba(255, 240, 125, 0.95), 0 0 68px rgba(255, 200, 30, 0.68); }
+    }
+    @keyframes itemPop {
+      0% { opacity: 0; transform: scale(0.78) translateY(8px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-item-pop { animation: itemPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .australium-text {
+      background: linear-gradient(180deg, #fff6bd 0%, #F5C542 50%, #c98f12 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #tf2Tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      max-width: 300px;
+      background: rgba(24, 21, 18, 0.97);
+      border: 2px solid #5e5244;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: none;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #1a1714; }
+    ::-webkit-scrollbar-thumb { background: #4d4338; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6b5e4f; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#CF6A32] selection:text-white pb-12">
+
+  <!-- Hover Item Detail Tooltip -->
+  <div id="tf2Tooltip"></div>
+
+  <!-- Golden Frying Pan Server-Wide Announcement Banner -->
+  <div id="goldenPanBanner" class="fixed inset-x-0 top-0 z-50 hidden px-4 pt-4 pointer-events-none">
+    <div class="max-w-3xl mx-auto bg-gradient-to-r from-[#3a2804] via-[#755006] to-[#3a2804] border-2 border-[#ffe875] rounded-xl p-4 shadow-[0_0_45px_rgba(245,197,66,0.75)] pointer-events-auto flex items-center justify-between gap-4 animate-item-pop">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-lg bg-[#241802] border border-[#F5C542] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-9 h-9">
+            <defs>
+              <linearGradient id="bannerPanGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff8c4"/>
+                <stop offset="50%" stop-color="#F5C542"/>
+                <stop offset="100%" stop-color="#b8820a"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="16" fill="url(#bannerPanGrad)" stroke="#fff3a1" stroke-width="2.5"/>
+            <circle cx="24" cy="24" r="11" fill="#c79112" opacity="0.55"/>
+            <rect x="35" y="34" width="22" height="7" rx="3" transform="rotate(42 35 34)" fill="url(#bannerPanGrad)" stroke="#fff3a1" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-[11px] font-extrabold tracking-widest uppercase text-[#ffe875]">《军团要塞2》全服系统广播</div>
+          <div class="text-base sm:text-lg font-black text-[#fff7d1]">你刚刚获得了 <span class="text-[#F5C542] underline decoration-[#ffe875]">奇异 黄金平底锅</span>！</div>
+          <div id="goldenPanBannerSub" class="text-xs text-[#e6cf8b] mt-0.5">全服务器玩家都听到了清脆的黄金平底锅敲击声！</div>
+        </div>
+      </div>
+      <button onclick="hideGoldenPanBanner()" class="mann-btn px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">收起</button>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="mann-panel max-w-md w-full p-6 animate-item-pop">
+      <h3 class="text-lg font-extrabold text-[#ece3cc] flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#b8383b] inline-block"></span>
+        重置曼恩升级存档？
+      </h3>
+      <p class="text-sm text-[#a69982] mt-2 leading-relaxed">
+        此操作将清空你的所有服役之旅轮数、门票消费、财务账本、高价值历史记录以及澳元素图鉴（汇率设置将保留），且无法恢复。确定要重置吗？
+      </p>
+      <div class="mt-5 flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="mann-btn px-4 py-2 rounded-lg text-sm font-semibold">取消</button>
+        <button onclick="confirmReset()" class="bg-[#b8383b] hover:bg-[#cc4145] border-2 border-[#e06366] text-white px-4 py-2 rounded-lg text-sm font-bold shadow">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="border-b-2 border-[#3f372e] bg-[#201c18]/95 sticky top-0 z-30 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#CF6A32] to-[#873b13] border-2 border-[#f2a26b] flex items-center justify-center shadow-md shrink-0">
+          <svg viewBox="0 0 40 40" class="w-7 h-7 text-[#fff5e0]" fill="currentColor">
+            <path d="M20 4l2.8 4.2 5-.9.9 5L33 15l-2.5 4.4L33 24l-4.3 2.7-.9 5-5-.9L20 35l-2.8-4.2-5 .9-.9-5L7 24l2.5-4.4L7 15l4.3-2.7.9-5 5 .9L20 4zm0 9a7 7 0 100 14 7 7 0 000-14z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-black tracking-tight text-[#ece3cc] leading-tight">
+            曼恩 vs. 机器（MvM）服役之旅结算奖励模拟器
+          </h1>
+          <p class="text-[11px] sm:text-xs text-[#a69982]">2026.12 STN.Trading / backpack.tf / Mannco.store 真实行情校准</p>
+        </div>
+      </div>
+
+      <!-- Quick Rate Switcher & Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-[#1a1714] border border-[#4d4338] rounded-lg p-0.5 text-[11px] font-bold">
+          <button id="quickRateCash" onclick="setCnyPreset('cash')" class="px-2.5 py-1 rounded-md transition-colors bg-[#CF6A32] text-white">现金 ¥11.50</button>
+          <button id="quickRateSteam" onclick="setCnyPreset('steam')" class="px-2.5 py-1 rounded-md transition-colors text-[#a69982] hover:text-[#ece3cc]">Steam ¥14.70</button>
+        </div>
+        <button onclick="switchTab('prices')" class="mann-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#FFD700]">
+          1🔑=<span id="headerRefRate">83.88</span>ref
+        </button>
+        <button id="soundToggleBtn" onclick="toggleSound()" class="mann-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">音效: 开</span>
+        </button>
+        <button onclick="openResetModal()" class="mann-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#e68a8a] hover:text-white">
+          重置
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 mt-5 space-y-5">
+
+    <!-- Quick Summary Bar -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="mann-panel p-3.5">
+        <div class="text-[11px] font-bold text-[#a69982]">累计服役之旅</div>
+        <div id="statTotalTours" class="text-xl sm:text-2xl font-black text-[#ece3cc] mt-0.5">0 轮</div>
+        <div id="statDryStreak" class="text-[11px] text-[#CF6A32] mt-0.5 font-semibold">已连续 0 轮未出澳</div>
+      </div>
+      <div class="mann-panel p-3.5">
+        <div class="text-[11px] font-bold text-[#a69982]">总成本支出</div>
+        <div id="statSpentCny" class="text-xl sm:text-2xl font-black text-[#ece3cc] mt-0.5">¥0.0</div>
+        <div id="statSpentSub" class="text-[11px] text-[#a69982] mt-0.5 truncate">0 张门票 · 0 ref</div>
+      </div>
+      <div class="mann-panel p-3.5">
+        <div class="text-[11px] font-bold text-[#a69982]">战利品总估值</div>
+        <div id="statLootCny" class="text-xl sm:text-2xl font-black text-[#FFD700] mt-0.5">¥0.0</div>
+        <div id="statLootKeys" class="text-[11px] text-[#a69982] mt-0.5 truncate">0.00 ref</div>
+      </div>
+      <div class="mann-panel p-3.5">
+        <div class="text-[11px] font-bold text-[#a69982]">净盈亏 / ROI</div>
+        <div id="statNetPnl" class="text-xl sm:text-2xl font-black text-[#ece3cc] mt-0.5">¥0.0</div>
+        <div id="statRoi" class="text-[11px] text-[#a69982] mt-0.5">回报率 0.0%</div>
+      </div>
+      <div class="mann-panel p-3.5 border-[#7a6125]">
+        <div class="text-[11px] font-bold text-[#F5C542]">奇异 澳元素武器</div>
+        <div id="statAussieCount" class="text-xl sm:text-2xl font-black australium-text mt-0.5">0</div>
+        <div id="statAussieRate" class="text-[11px] text-[#a69982] mt-0.5">实测出货率 0.00%</div>
+      </div>
+      <div class="mann-panel p-3.5 border-[#99781c]">
+        <div class="text-[11px] font-bold text-[#ffe875]">奇异 黄金平底锅</div>
+        <div id="statPanCount" class="text-xl sm:text-2xl font-black text-[#ffe875] mt-0.5">0</div>
+        <div class="text-[11px] text-[#a69982] mt-0.5">4,350 钥匙 · 0.0053%</div>
+      </div>
+    </section>
+
+    <!-- Tour Selection Grid -->
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <h2 class="text-sm font-extrabold text-[#a69982]">选择曼恩升级服役之旅行动</h2>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-[#a69982]">
+          <div class="flex items-center gap-1.5">
+            <span>小队剩余代金券：</span>
+            <select id="voucherSelect" onchange="updateVoucherCount(this.value)" class="bg-[#211c18] border border-[#5a4f43] rounded-md px-2 py-1 text-[#ece3cc] font-bold focus:outline-none focus:border-[#CF6A32]">
+              <option value="0">0 张</option>
+              <option value="1">1 张 (+1 额外掉落)</option>
+              <option value="2">2 张 (+2 额外掉落)</option>
+              <option value="3">3 张 (+3 额外掉落)</option>
+              <option value="4">4 张 (+4 额外掉落)</option>
+              <option value="5">5 张 (+5 额外掉落)</option>
+              <option value="6">6 张 (+6 额外掉落)</option>
+            </select>
+          </div>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-[#d4cbb8] hover:text-white">
+            <input type="checkbox" id="voucherCostCheckbox" onchange="toggleVoucherCost(this.checked)" class="accent-[#CF6A32] w-3.5 h-3.5 rounded" />
+            <span>计入个人代金券成本 (72.11 ref/张)</span>
+          </label>
+        </div>
+      </div>
+      <div id="tourCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- Main 5-Tab Workspace -->
+    <section class="mann-panel overflow-hidden">
+      <div class="flex flex-wrap border-b-2 border-[#4d4338] bg-[#221d19]">
+        <button onclick="switchTab('loot')" id="tabBtn-loot" class="tab-btn px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-extrabold border-b-2 border-[#CF6A32] text-[#ece3cc] bg-[#2f2923]">
+          🎁 战利品展示
+        </button>
+        <button onclick="switchTab('collection')" id="tabBtn-collection" class="tab-btn px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#a69982] hover:text-[#ece3cc]">
+          🏆 澳元素图鉴 <span id="tabCollectionCount" class="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-[#383028] text-[#F5C542]">0/20</span>
+        </button>
+        <button onclick="switchTab('ledger')" id="tabBtn-ledger" class="tab-btn px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#a69982] hover:text-[#ece3cc]">
+          📒 财务账本 <span id="tabHistoryCount" class="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-[#383028] text-[#FFD700]">0</span>
+        </button>
+        <button onclick="switchTab('prices')" id="tabBtn-prices" class="tab-btn px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#a69982] hover:text-[#ece3cc]">
+          💰 参考价位表
+        </button>
+        <button onclick="switchTab('rates')" id="tabBtn-rates" class="tab-btn px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#a69982] hover:text-[#ece3cc]">
+          📊 爆率与译名说明
+        </button>
+      </div>
+
+      <!-- TAB 1: 战利品展示 -->
+      <div id="tabPanel-loot" class="p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#4d4338] pb-4">
+          <div class="flex items-center gap-3.5">
+            <div id="stageBadgeIcon" class="w-12 h-12 rounded-xl bg-[#211c18] border-2 border-[#685c4e] flex items-center justify-center shrink-0"></div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="stageTourName" class="text-lg sm:text-xl font-black text-[#ece3cc]">双城行动</h2>
+                <span id="stageTourBadge" class="text-xs font-bold px-2 py-0.5 rounded bg-[#4b4238] text-[#FFD700]">第 0 轮服役之旅</span>
+              </div>
+              <p id="stageTourSub" class="text-xs text-[#a69982] mt-0.5"></p>
+            </div>
+          </div>
+
+          <div id="oilSpillNotice" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg bg-[#b8383b]/25 border border-[#b8383b] text-[#ff9999]">
+            ⚠️ 注意：漏油行动不掉落澳元素武器与黄金平底锅
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+          <button id="btnRunOne" onclick="startSingleTour()" class="mann-btn-primary px-5 py-3 rounded-xl text-sm sm:text-base font-extrabold flex items-center gap-2">
+            <span>📦 单轮结算</span>
+            <span id="btnRunOneCost" class="text-xs bg-black/25 px-2 py-0.5 rounded-md">4 张门票</span>
+          </button>
+          <button id="btnRun10" onclick="runBatchTours(10)" class="mann-btn px-4 py-3 rounded-xl text-sm font-bold">连刷 10 轮</button>
+          <button id="btnRun100" onclick="runBatchTours(100)" class="mann-btn px-4 py-3 rounded-xl text-sm font-bold">连刷 100 轮</button>
+          <button id="btnHuntAussie" onclick="huntUntilRare('australium')" class="mann-btn-gold px-4 py-3 rounded-xl text-sm">✨ 刷到出澳元素</button>
+          <button id="btnHuntPan" onclick="huntUntilRare('pan')" class="mann-btn px-4 py-3 rounded-xl text-sm font-bold border-[#F5C542] text-[#ffe875]">🍳 挑战黄金平底锅</button>
+        </div>
+
+        <!-- Async Hunt Progress Bar -->
+        <div id="huntProgressBox" class="hidden mt-4 mann-panel-dark p-3.5 border-[#F5C542]/60">
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F5C542] animate-ping"></span>
+              <span id="huntStatusText" class="text-sm font-bold text-[#ffe875]">高速模拟中...</span>
+            </div>
+            <button onclick="cancelHunt()" class="bg-[#b8383b] hover:bg-[#cf4044] text-white text-xs font-bold px-3 py-1 rounded-md">停止模拟</button>
+          </div>
+          <div class="w-full h-2.5 bg-[#161310] rounded-full overflow-hidden border border-[#3f372e]">
+            <div id="huntProgressBar" class="h-full bg-gradient-to-r from-[#CF6A32] via-[#F5C542] to-[#ffe875] w-1/4 transition-all duration-150"></div>
+          </div>
+          <div id="huntLiveStats" class="text-xs text-[#a69982] mt-1.5">已模拟 0 轮 · 成本 ¥0</div>
+        </div>
+
+        <!-- Loot Crate Stage -->
+        <div id="lootStage" class="mt-5 mann-panel-dark p-4 sm:p-5 min-h-[270px] flex flex-col justify-center">
+          <div id="stageEmptyState" class="text-center py-8">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#2a241e] border-2 border-[#4d4338] flex items-center justify-center opacity-85">
+              <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none">
+                <rect x="10" y="16" width="44" height="36" rx="4" fill="#362e26" stroke="#685c4e" stroke-width="2.5"/>
+                <path d="M10 28h44M26 16v36M38 16v36" stroke="#685c4e" stroke-width="2"/>
+                <rect x="27" y="24" width="10" height="8" rx="1.5" fill="#CF6A32" stroke="#f2a26b" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <p class="text-base font-bold text-[#ece3cc]">准备好结算曼恩升级战利品了吗？</p>
+            <p class="text-xs text-[#a69982] mt-1">点击上方「单轮结算」逐个开启战利品箱，悬停任意物品可查看精确钥匙 + ref 与人民币估值！</p>
+          </div>
+
+          <div id="stageActiveContent" class="hidden space-y-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-black px-2 py-0.5 rounded bg-[#CF6A32]/25 text-[#f2a26b] border border-[#CF6A32]/50">服役之旅通关战利品</span>
+                  <span id="crateCountHint" class="text-xs sm:text-sm font-extrabold text-[#F5C542]"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="btnOpenAllCrates" onclick="openAllRemainingCrates()" class="hidden mann-btn-gold px-3 py-1 rounded-lg text-xs">⚡ 一键全部打开</button>
+                  <span id="lastTourSummary" class="text-xs text-[#a69982]"></span>
+                </div>
+              </div>
+              <div id="tourLootRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </div>
+
+            <div class="pt-3 border-t border-[#383028]">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                <span class="text-xs font-bold text-[#a69982]">任务掉落（机器人零件 / 常规武器 / 小队剩余代金券）</span>
+                <span id="missionLootValue" class="text-xs font-semibold text-[#a69982]"></span>
+              </div>
+              <div id="missionLootRow" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 澳元素图鉴 -->
+      <div id="tabPanel-collection" class="hidden p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-[#ece3cc]">奇异 澳元素武器与黄金平底锅图鉴（共 20 件）</h3>
+            <p class="text-xs text-[#a69982]">参考 2026.12 STN.Trading 实测价；奇异 澳元素苏格兰斩首剑权重最低（约占澳元素池 1.5%）。</p>
+          </div>
+          <div id="collectionProgressText" class="text-sm font-black text-[#F5C542]">已解锁 0 / 20</div>
+        </div>
+        <div id="collectionContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 3: 财务账本 -->
+      <div id="tabPanel-ledger" class="hidden p-4 sm:p-6 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="mann-panel-dark p-4">
+            <div class="text-xs text-[#a69982]">总成本支出明细</div>
+            <div id="ledgerSpent" class="text-lg sm:text-xl font-black text-[#ece3cc] mt-1">¥0.0</div>
+            <div id="ledgerTickets" class="text-xs text-[#a69982] mt-1"></div>
+          </div>
+          <div class="mann-panel-dark p-4">
+            <div class="text-xs text-[#a69982]">战利品总估值</div>
+            <div id="ledgerValue" class="text-lg sm:text-xl font-black text-[#FFD700] mt-1">¥0.0</div>
+            <div id="ledgerRateInfo" class="text-xs text-[#a69982] mt-1"></div>
+          </div>
+          <div class="mann-panel-dark p-4">
+            <div class="text-xs text-[#a69982]">综合盈亏与回报率（ROI）</div>
+            <div id="ledgerPnl" class="text-lg sm:text-xl font-black text-[#ece3cc] mt-1">¥0.0 (0.0%)</div>
+            <div id="ledgerToursBreakdown" class="text-xs text-[#a69982] mt-1"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-extrabold text-[#ece3cc]">高价值掉落历史记录</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setHistoryFilter('all')" data-hfilter="all" class="h-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#CF6A32] text-white">全部高价值</button>
+              <button onclick="setHistoryFilter('aussie')" data-hfilter="aussie" class="h-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#211c18] text-[#F5C542] border border-[#4d4338]">澳元素与金锅</button>
+              <button onclick="setHistoryFilter('pro')" data-hfilter="pro" class="h-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#211c18] text-[#E4AE39] border border-[#4d4338]">职业连杀制造器</button>
+              <button onclick="setHistoryFilter('botkiller')" data-hfilter="botkiller" class="h-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#211c18] text-[#CF6A32] border border-[#4d4338]">稀有机器人杀手</button>
+            </div>
+          </div>
+          <div id="historyGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: 参考价位表 -->
+      <div id="tabPanel-prices" class="hidden p-4 sm:p-6 space-y-6">
+        <!-- Currency & Exchange Calibration Panel -->
+        <div class="mann-panel-dark p-4 sm:p-5 border-[#CF6A32]/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-extrabold text-[#FFD700]">⚙️ 实时货币与汇率校准（修改后全站同步重算）</h3>
+            <button onclick="resetDefaultRates()" class="mann-btn px-3 py-1 rounded-lg text-xs font-semibold">恢复 2026.12 默认行情</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Ref per Key -->
+            <div class="bg-[#27221c] border border-[#4d4338] rounded-lg p-3">
+              <label class="block text-xs font-bold text-[#a69982] mb-1.5">1 曼恩公司补给箱钥匙 = ? 精炼金属 (ref)</label>
+              <div class="flex items-center gap-2">
+                <input id="inputRefPerKey" type="number" step="0.11" min="10" max="500" onchange="updateCustomRates()"
+                       class="w-full bg-[#1a1714] border border-[#5a4f43] rounded-md px-3 py-1.5 text-sm font-black text-[#FFD700] focus:outline-none focus:border-[#CF6A32]" />
+                <span class="text-xs font-bold text-[#a69982] shrink-0">ref</span>
+              </div>
+              <p class="text-[11px] text-[#8c806c] mt-1.5">默认 83.88 ref（STN.Trading 实时报价）</p>
+            </div>
+
+            <!-- CNY per Key -->
+            <div class="bg-[#27221c] border border-[#4d4338] rounded-lg p-3">
+              <label class="block text-xs font-bold text-[#a69982] mb-1.5">钥匙人民币汇率 (¥ / 钥匙)</label>
+              <div class="flex items-center gap-1.5 mb-2">
+                <button onclick="setCnyPreset('cash')" id="btnPresetCash" class="flex-1 py-1 rounded text-[11px] font-bold bg-[#CF6A32] text-white">第三方现金 ¥11.50</button>
+                <button onclick="setCnyPreset('steam')" id="btnPresetSteam" class="flex-1 py-1 rounded text-[11px] font-bold bg-[#1a1714] text-[#a69982] border border-[#4d4338]">Steam 市场 ¥14.70</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-[#a69982]">自定义 ¥</span>
+                <input id="inputKeyCny" type="number" step="0.1" min="1" max="100" onchange="updateCustomRates()"
+                       class="w-full bg-[#1a1714] border border-[#5a4f43] rounded-md px-2.5 py-1 text-sm font-black text-[#ece3cc] focus:outline-none focus:border-[#CF6A32]" />
+              </div>
+            </div>
+
+            <!-- Ticket Pricing Mode -->
+            <div class="bg-[#27221c] border border-[#4d4338] rounded-lg p-3">
+              <label class="block text-xs font-bold text-[#a69982] mb-1.5">服役之旅门票计价模式</label>
+              <div class="flex flex-col gap-1.5">
+                <button onclick="setTicketMode('stn')" id="btnTicketStn" class="text-left px-2.5 py-1.5 rounded text-xs font-bold bg-[#CF6A32] text-white">
+                  STN.Trading 交易价：37.44 ref / 张
+                </button>
+                <button onclick="setTicketMode('store')" id="btnTicketStore" class="text-left px-2.5 py-1.5 rounded text-xs font-bold bg-[#1a1714] text-[#a69982] border border-[#4d4338]">
+                  官方商店原价：$0.99（约 ¥7.00 / 张）
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Australium & Golden Pan Table -->
+        <div class="mann-panel-dark p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm sm:text-base font-extrabold text-[#F5C542]">全部 19 把奇异澳元素武器 + 黄金平底锅（STN.Trading / Mannco.store 核对）</h3>
+            <span class="text-[11px] text-[#a69982]">按估值从高到低排列</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-[#4d4338] text-[#a69982]">
+                  <th class="py-2 pr-3">武器名称（TF2 中文维基）</th>
+                  <th class="py-2 pr-3">兵种</th>
+                  <th class="py-2 pr-3">精确估值（钥匙 + ref）</th>
+                  <th class="py-2 pr-3">人民币估值</th>
+                  <th class="py-2">行情来源</th>
+                </tr>
+              </thead>
+              <tbody id="priceTableAussieBody" class="divide-y divide-[#332c25]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Robot Parts & Botkillers -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="mann-panel-dark p-4">
+            <h3 class="text-sm font-extrabold text-[#f2a26b] mb-2.5">机器人零件参考价（STN.Trading 实测）</h3>
+            <p class="text-[11px] text-[#a69982] mb-2">真实还原 MvM 市场「历经战火比强化贵」的供需规律：</p>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[#4d4338] text-[#a69982]">
+                  <th class="py-1.5 pr-2">零件类别</th>
+                  <th class="py-1.5 pr-2">单价 (ref)</th>
+                  <th class="py-1.5">人民币</th>
+                </tr>
+              </thead>
+              <tbody id="priceTablePartsBody" class="divide-y divide-[#332c25]"></tbody>
+            </table>
+          </div>
+
+          <div class="mann-panel-dark p-4">
+            <h3 class="text-sm font-extrabold text-[#CF6A32] mb-2.5">机器人杀手武器区间（区分 6 票冷门与 3 票量产）</h3>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[#4d4338] text-[#a69982]">
+                  <th class="py-1.5 pr-2">行动</th>
+                  <th class="py-1.5 pr-2">普通版 (90%)</th>
+                  <th class="py-1.5">稀有版 (10%)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#332c25] text-[#d4cbb8]">
+                <tr>
+                  <td class="py-2 pr-2 font-bold">漏油行动 (6票)</td>
+                  <td class="py-2 pr-2">锈蚀 Mk.I：12–28 ref</td>
+                  <td class="py-2 text-[#FFD700]">染血 Mk.I：2.5–4.7 钥匙</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-bold">钢铁陷阱 (6票)</td>
+                  <td class="py-2 pr-2">白银 Mk.I：12–30 ref</td>
+                  <td class="py-2 text-[#FFD700]">黄金 Mk.I：3.2–5.9 钥匙</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-bold">机甲引擎 (3票)</td>
+                  <td class="py-2 pr-2">白银 Mk.II：3.22–7.5 ref</td>
+                  <td class="py-2 text-[#FFD700]">黄金 Mk.II：39.77 ref–1.15 钥匙</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-bold">齿轮碾压者 (3票)</td>
+                  <td class="py-2 pr-2">黑金刚石 Mk.I：3.22–7.5 ref</td>
+                  <td class="py-2 text-[#FFD700]">钻石 Mk.I：6.77–24 ref</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Killstreak Tiered Valuation -->
+        <div class="mann-panel-dark p-4">
+          <h3 class="text-sm font-extrabold text-[#E4AE39] mb-2">双城行动：连杀工具包与制造器分层估值参考</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[#d4cbb8]">
+            <div class="bg-[#26211c] p-3 rounded-lg border border-[#423a31]">
+              <div class="font-extrabold text-[#FFD700] mb-1">普通「连杀工具包」</div>
+              <ul class="space-y-1 text-[#a69982]">
+                <li>• 冷门武器：3–10 ref</li>
+                <li>• 中档武器：15–38 ref</li>
+                <li>• 热门武器：0.42–1.45 钥匙（霰弹枪 1k 13.33ref、医疗枪 1k 8.66ref、原配 47.11ref）</li>
+              </ul>
+            </div>
+            <div class="bg-[#26211c] p-3 rounded-lg border border-[#8650AC]/60">
+              <div class="font-extrabold text-[#c58af2] mb-1">中级「专业连杀工具包制造器」</div>
+              <ul class="space-y-1 text-[#a69982]">
+                <li>• 冷门武器：1–4 ref</li>
+                <li>• 中档武器：5–16 ref</li>
+                <li>• 热门武器：18–62 ref（团队之辉/邪恶紫罗兰/致命水仙花微幅溢价）</li>
+              </ul>
+            </div>
+            <div class="bg-[#26211c] p-3 rounded-lg border border-[#E4AE39]/60">
+              <div class="font-extrabold text-[#E4AE39] mb-1">顶级「职业连杀工具包制造器」</div>
+              <ul class="space-y-1 text-[#a69982]">
+                <li>• 冷门武器：6–25 ref</li>
+                <li>• 中档武器：0.8–3.5 钥匙</li>
+                <li>• 热门武器：4.5–18 钥匙（热门光泽+顶级特效最高 22–42 钥匙）</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: 爆率与译名说明 -->
+      <div id="tabPanel-rates" class="hidden p-4 sm:p-6 space-y-5 text-sm text-[#d4cbb8]">
+        <div class="mann-panel-dark p-4">
+          <h3 class="text-base font-extrabold text-[#F5C542] mb-2">社区大数据爆率对照</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-[#4d4338] text-[#a69982]">
+                  <th class="py-2 pr-4">战利品类别</th>
+                  <th class="py-2 pr-4">适用行动</th>
+                  <th class="py-2 pr-4">概率设定</th>
+                  <th class="py-2">机制说明</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#362e26]">
+                <tr>
+                  <td class="py-2.5 pr-4 font-bold text-[#F5C542]">奇异 澳元素武器</td>
+                  <td class="py-2.5 pr-4">双城 / 机甲引擎 / 齿轮碾压者 / 钢铁陷阱</td>
+                  <td class="py-2.5 pr-4 font-mono font-bold text-[#F5C542]">2.11%</td>
+                  <td class="py-2.5 text-[#a69982]">独立稀有判定；奇异 澳元素苏格兰斩首剑权重最低（约占澳元素池 1.5%）</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-bold text-[#ffe875]">奇异 黄金平底锅</td>
+                  <td class="py-2.5 pr-4">双城 / 机甲引擎 / 齿轮碾压者 / 钢铁陷阱</td>
+                  <td class="py-2.5 pr-4 font-mono font-bold text-[#ffe875]">0.0053%</td>
+                  <td class="py-2.5 text-[#a69982]">约 1 / 18,868 轮；全兵种传说掉落，基准估值 4,350 钥匙</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-bold text-[#E4AE39]">职业连杀工具包制造器</td>
+                  <td class="py-2.5 pr-4">双城行动</td>
+                  <td class="py-2.5 pr-4 font-mono font-bold">25.0%</td>
+                  <td class="py-2.5 text-[#a69982]">双城经典第 3/4 箱悬念机制，附带随机光泽与连杀特效</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-bold text-[#CF6A32]">稀有机器人杀手武器</td>
+                  <td class="py-2.5 pr-4">机甲引擎 / 齿轮碾压者 / 钢铁陷阱 / 漏油</td>
+                  <td class="py-2.5 pr-4 font-mono font-bold">10.0%</td>
+                  <td class="py-2.5 text-[#a69982]">染血 / 黄金 / 钻石占 10%；锈蚀 / 白银 / 黑金刚石占 90%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-bold text-[#ff9999]">漏油行动特殊规则</td>
+                  <td class="py-2.5 pr-4">漏油行动</td>
+                  <td class="py-2.5 pr-4 font-mono font-bold text-[#ff9999]">0% 澳元素</td>
+                  <td class="py-2.5 text-[#a69982]">中级行动，不掉落澳元素武器与黄金平底锅</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mann-panel-dark p-4">
+          <h3 class="text-base font-extrabold text-[#f2a26b] mb-2">TF2 中文官方维基（zh-hans）标准译名对照</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#c7bda8]">
+            <li><strong>九大兵种：</strong>侦察兵、士兵、火焰兵、爆破手、机枪手、工程师、医生、狙击手、间谍。</li>
+            <li><strong>连杀三阶译名：</strong>普通「连杀工具包」、中级「专业连杀工具包制造器」、顶级「职业连杀工具包制造器」。</li>
+            <li><strong>7 种武器光泽：</strong>团队之辉、致命水仙花、曼恩橘、恶毒青绿、痛楚翡翠、邪恶紫罗兰、炽热洋红。</li>
+            <li><strong>7 种连杀特效：</strong>烈焰之角、烈焰、龙卷风、奇点、脑电波放电、焚化炉、催眠光束。</li>
+            <li><strong>机器人零件：</strong>历经战火的机器人零件（1.22 ref）、强化型机器人零件（0.22 ref）、无瑕型机器人零件（2.77 ref）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+     * 1. 行情基准与 TF2 中文官方维基（zh-hans）标准数据
+     * ========================================================================= */
+    const DEFAULT_RATES = {
+      refPerKey: 83.88,      // STN.Trading 实时报价
+      keyCny: 11.50,         // 第三方现金价 (IGXE/UncrateTrade/Mannco.store)
+      cnyPreset: 'cash',     // 'cash' | 'steam' | 'custom'
+      ticketMode: 'stn',     // 'stn' (37.44 ref) | 'store' (¥7.00)
+      ticketRef: 37.44,
+      ticketStoreCny: 7.00,
+      voucherRef: 72.11
+    };
+
+    const CLASSES = ['侦察兵', '士兵', '火焰兵', '爆破手', '机枪手', '工程师', '医生', '狙击手', '间谍'];
+
+    const TOURS = {
+      two_cities: {
+        id: 'two_cities', name: '双城行动', difficulty: '高级', diffColor: '#E4AE39',
+        missions: 4, tickets: 4, canDropAussie: true, recommended: true,
+        desc: '必出连杀工具包与专业制造器，25% 出职业制造器'
+      },
+      mecha_engine: {
+        id: 'mecha_engine', name: '机甲引擎行动', difficulty: '高级', diffColor: '#E4AE39',
+        missions: 3, tickets: 3, canDropAussie: true, recommended: false,
+        desc: '白银/黄金机器人杀手 Mk.II，3 票低成本刷澳',
+        botkiller: { common: '白银', rare: '黄金', mark: 'Mk.II' }
+      },
+      gear_grinder: {
+        id: 'gear_grinder', name: '齿轮碾压者行动', difficulty: '专家', diffColor: '#CF6A32',
+        missions: 3, tickets: 3, canDropAussie: true, recommended: false,
+        desc: '黑金刚石/钻石机器人杀手 Mk.I，3 票专家行动',
+        botkiller: { common: '黑金刚石', rare: '钻石', mark: 'Mk.I' }
+      },
+      steel_trap: {
+        id: 'steel_trap', name: '钢铁陷阱行动', difficulty: '高级', diffColor: '#E4AE39',
+        missions: 6, tickets: 6, canDropAussie: true, recommended: false,
+        desc: '白银/黄金机器人杀手 Mk.I，6 票高价稀有款',
+        botkiller: { common: '白银', rare: '黄金', mark: 'Mk.I' }
+      },
+      oil_spill: {
+        id: 'oil_spill', name: '漏油行动', difficulty: '中级', diffColor: '#7fb36b',
+        missions: 6, tickets: 6, canDropAussie: false, recommended: false,
+        desc: '锈蚀/染血机器人杀手 Mk.I（不掉落澳元素）',
+        botkiller: { common: '锈蚀', rare: '染血', mark: 'Mk.I' }
+      }
+    };
+
+    // 7 种官方武器光泽
+    const SHEENS = [
+      { name: '团队之辉', hex: '#d83838', gradient: 'linear-gradient(135deg, #d83838 0%, #5885a2 100%)', tier: 'top', specMult: 1.25, proMult: 1.38 },
+      { name: '邪恶紫罗兰', hex: '#9933FF', gradient: '#9933FF', tier: 'top', specMult: 1.18, proMult: 1.25 },
+      { name: '致命水仙花', hex: '#F5E027', gradient: '#F5E027', tier: 'mid', specMult: 1.12, proMult: 1.12 },
+      { name: '炽热洋红', hex: '#FF66CC', gradient: '#FF66CC', tier: 'mid', specMult: 1.08, proMult: 1.10 },
+      { name: '曼恩橘', hex: '#FF8C1A', gradient: '#FF8C1A', tier: 'mid', specMult: 1.05, proMult: 1.05 },
+      { name: '痛楚翡翠', hex: '#00CC66', gradient: '#00CC66', tier: 'low', specMult: 1.00, proMult: 1.00 },
+      { name: '恶毒青绿', hex: '#55FF33', gradient: '#55FF33', tier: 'low', specMult: 0.96, proMult: 0.95 }
+    ];
+
+    // 7 种官方连杀特效
+    const KILLSTREAKERS = [
+      { name: '烈焰之角', tier: 'top', mult: 1.68 },
+      { name: '龙卷风', tier: 'top', mult: 1.45 },
+      { name: '烈焰', tier: 'top', mult: 1.32 },
+      { name: '焚化炉', tier: 'mid', mult: 1.15 },
+      { name: '奇点', tier: 'mid', mult: 1.10 },
+      { name: '脑电波放电', tier: 'mid', mult: 1.02 },
+      { name: '催眠光束', tier: 'low', mult: 0.85 }
+    ];
+
+    // 全部 19 把奇异澳元素武器（STN.Trading 2026.12 精确核对，苏格兰斩首剑占池约 1.5%）
+    const AUSTRALIUM_WEAPONS = [
+      { id: 'aus_eyelander', cls: '爆破手', name: '奇异 澳元素苏格兰斩首剑', k: 69, r: 56.66, weight: 0.275, src: 'STN.Trading 实时报价' },
+      { id: 'aus_scattergun', cls: '侦察兵', name: '奇异 澳元素霰弹枪', k: 44, r: 51.88, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_rocket', cls: '士兵', name: '奇异 澳元素火箭发射器', k: 44, r: 29.22, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_medigun', cls: '医生', name: '奇异 澳元素医疗枪', k: 43, r: 41.55, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_sniper', cls: '狙击手', name: '奇异 澳元素狙击步枪', k: 32, r: 13.55, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_wrench', cls: '工程师', name: '奇异 澳元素扳手', k: 30, r: 4.55, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_flamethrower', cls: '火焰兵', name: '奇异 澳元素火焰喷射器', k: 25, r: 62.77, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_sticky', cls: '爆破手', name: '奇异 澳元素黏性炸弹发射器', k: 24, r: 22.11, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_minigun', cls: '机枪手', name: '奇异 澳元素转轮机枪', k: 23, r: 27.77, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_tomislav', cls: '机枪手', name: '奇异 澳元素汤姆斯拉夫', k: 23, r: 27.77, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_grenade', cls: '爆破手', name: '奇异 澳元素榴弹发射器', k: 22, r: 17.11, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_knife', cls: '间谍', name: '奇异 澳元素蝴蝶刀', k: 19, r: 32.77, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_fan', cls: '侦察兵', name: '奇异 澳元素自然之力', k: 19, r: 2.55, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_frontier', cls: '工程师', name: '奇异 澳元素边疆正义', k: 18, r: 40.66, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_blackbox', cls: '士兵', name: '奇异 澳元素黑匣子', k: 18, r: 26.55, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_ambassador', cls: '间谍', name: '奇异 澳元素大使手枪', k: 13, r: 13.77, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_smg', cls: '狙击手', name: '奇异 澳元素冲锋枪', k: 10, r: 1.00, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_axtinguisher', cls: '火焰兵', name: '奇异 澳元素火斧', k: 8, r: 17.55, weight: 1.0, src: 'STN.Trading 实时报价' },
+      { id: 'aus_blutsauger', cls: '医生', name: '奇异 澳元素吸血针筒枪', k: 6, r: 58.55, weight: 1.0, src: 'STN.Trading 实时报价' }
+    ];
+
+    const GOLDEN_PAN = {
+      id: 'golden_frying_pan',
+      cls: '全兵种',
+      name: '奇异 黄金平底锅',
+      k: 4350,
+      r: 0,
+      src: 'Mannco.store / backpack.tf 成交区间'
+    };
+
+    // 9 把机器人杀手武器（带 STN.Trading 精确分档价位，单位：ref 或 keys）
+    const BOTKILLER_WEAPONS = [
+      { cls: '侦察兵', name: '霰弹枪',
+        oil_c: 18, oil_r: 3.1, steel_c: 20, steel_r: 4.1, mecha_c: 5.5, mecha_r: 39.77 / 83.88, gear_c: 5.2, gear_r: 14.5 },
+      { cls: '士兵', name: '火箭发射器',
+        oil_c: 25, oil_r: 3.9, steel_c: 28, steel_r: 5.1, mecha_c: 7.2, mecha_r: 0.92, gear_c: 7.0, gear_r: 21.0 },
+      { cls: '火焰兵', name: '火焰喷射器',
+        oil_c: 14, oil_r: 2.6, steel_c: 15, steel_r: 3.4, mecha_c: 3.8, mecha_r: 0.55, gear_c: 3.6, gear_r: 8.5 },
+      { cls: '爆破手', name: '黏性炸弹发射器',
+        oil_c: 19, oil_r: 3.2, steel_c: 21, steel_r: 4.2, mecha_c: 5.2, mecha_r: 0.72, gear_c: 5.0, gear_r: 13.0 },
+      { cls: '机枪手', name: '转轮机枪',
+        oil_c: 13, oil_r: 2.5, steel_c: 13, steel_r: 3.2, mecha_c: 3.22, mecha_r: 0.48, gear_c: 3.22, gear_r: 6.77 },
+      { cls: '工程师', name: '扳手',
+        oil_c: 26, oil_r: 3 + 70 / 83.88, steel_c: 29, steel_r: 5 + 77.44 / 83.88, mecha_c: 7.5, mecha_r: 1 + 5 / 83.88, gear_c: 7.5, gear_r: 23.5 },
+      { cls: '医生', name: '医疗枪',
+        oil_c: 28, oil_r: 4 + 54.22 / 83.88, steel_c: 30, steel_r: 5.6, mecha_c: 7.4, mecha_r: 1.15, gear_c: 7.3, gear_r: 24.0 },
+      { cls: '狙击手', name: '狙击步枪',
+        oil_c: 22, oil_r: 3.5, steel_c: 24, steel_r: 4.6, mecha_c: 6.1, mecha_r: 0.85, gear_c: 5.8, gear_r: 17.5 },
+      { cls: '间谍', name: '蝴蝶刀',
+        oil_c: 20, oil_r: 3.3, steel_c: 22, steel_r: 4.3, mecha_c: 5.4, mecha_r: 0.75, gear_c: 5.2, gear_r: 15.0 }
+    ];
+
+    // 机器人零件（STN.Trading 实测：历经战火 1.22 ref > 强化型 0.22 ref；无瑕型 2.77 ref）
+    const ROBOT_PARTS = {
+      battleworn: [
+        { name: '历经战火的机器人 KB-808', ref: 1.22 },
+        { name: '历经战火的机器人嘲讽处理器', ref: 1.22 },
+        { name: '历经战火的机器人烧钱炉', ref: 1.22 }
+      ],
+      reinforced: [
+        { name: '强化型机器人炸弹稳定器', ref: 0.22 },
+        { name: '强化型机器人情绪抑制器', ref: 0.22 },
+        { name: '强化型机器人引擎核心', ref: 0.22 }
+      ],
+      pristine: [
+        { name: '无瑕型机器人脑洞灯泡', ref: 2.77 },
+        { name: '无瑕型机器人货币消化器', ref: 2.77 }
+      ]
+    };
+
+    // 双城连杀工具包与制造器武器池（basicRef: 普通连杀工具包 ref, specRef: 专业制造器 ref, proKeys: 职业制造器基础钥匙）
+    const KS_WEAPONS = [
+      // 热门高价梯队
+      { cls: '侦察兵', name: '霰弹枪', tier: 'hot', basicRef: 97.21, specRef: 54, proKeys: 11.5 },
+      { cls: '医生', name: '医疗枪', tier: 'hot', basicRef: 92.54, specRef: 50, proKeys: 9.8 },
+      { cls: '士兵', name: '原配', tier: 'hot', basicRef: 47.11, specRef: 62, proKeys: 17.5 },
+      { cls: '士兵', name: '火箭发射器', tier: 'hot', basicRef: 64.0, specRef: 56, proKeys: 14.0 },
+      { cls: '医生', name: '暴击医疗枪', tier: 'hot', basicRef: 72.0, specRef: 58, proKeys: 15.5 },
+      { cls: '狙击手', name: '狙击步枪', tier: 'hot', basicRef: 68.0, specRef: 48, proKeys: 12.2 },
+      { cls: '爆破手', name: '黏性炸弹发射器', tier: 'hot', basicRef: 52.0, specRef: 42, proKeys: 9.5 },
+      { cls: '工程师', name: '扳手', tier: 'hot', basicRef: 44.0, specRef: 38, proKeys: 7.2 },
+      { cls: '爆破手', name: '苏格兰斩首剑', tier: 'hot', basicRef: 46.0, specRef: 40, proKeys: 8.2 },
+      { cls: '机枪手', name: '转轮机枪', tier: 'hot', basicRef: 38.0, specRef: 32, proKeys: 6.4 },
+      { cls: '全兵种', name: '平底锅', tier: 'hot', basicRef: 60.0, specRef: 45, proKeys: 11.0 },
+      { cls: '间谍', name: '蝴蝶刀', tier: 'hot', basicRef: 35.33, specRef: 34, proKeys: 7.8 },
+      { cls: '医生', name: '十字军之弩', tier: 'hot', basicRef: 55.0, specRef: 44, proKeys: 10.2 },
+      { cls: '间谍', name: '密谋者的苦无', tier: 'hot', basicRef: 48.0, specRef: 36, proKeys: 8.6 },
+      // 中档梯队
+      { cls: '火焰兵', name: '火焰喷射器', tier: 'mid', basicRef: 32, specRef: 15, proKeys: 3.2 },
+      { cls: '火焰兵', name: '脱油剂', tier: 'mid', basicRef: 30, specRef: 14, proKeys: 3.1 },
+      { cls: '火焰兵', name: '信号枪', tier: 'mid', basicRef: 28, specRef: 12, proKeys: 2.6 },
+      { cls: '爆破手', name: '榴弹发射器', tier: 'mid', basicRef: 34, specRef: 16, proKeys: 3.5 },
+      { cls: '爆破手', name: '铁弹发射器', tier: 'mid', basicRef: 36, specRef: 16, proKeys: 3.4 },
+      { cls: '机枪手', name: '汤姆斯拉夫', tier: 'mid', basicRef: 33, specRef: 15, proKeys: 3.3 },
+      { cls: '士兵', name: '市场花园铁铲', tier: 'mid', basicRef: 38, specRef: 16, proKeys: 3.5 },
+      { cls: '士兵', name: '黑匣子', tier: 'mid', basicRef: 24, specRef: 10, proKeys: 2.0 },
+      { cls: '士兵', name: '精准打击者', tier: 'mid', basicRef: 26, specRef: 11, proKeys: 2.2 },
+      { cls: '工程师', name: '边疆正义', tier: 'mid', basicRef: 22, specRef: 9, proKeys: 1.8 },
+      { cls: '工程师', name: '枪炮工之臂', tier: 'mid', basicRef: 31, specRef: 14, proKeys: 2.9 },
+      { cls: '医生', name: '超能锯', tier: 'mid', basicRef: 29, specRef: 13, proKeys: 2.7 },
+      { cls: '间谍', name: '大使手枪', tier: 'mid', basicRef: 25, specRef: 11, proKeys: 2.3 },
+      { cls: '间谍', name: '死亡之铃', tier: 'mid', basicRef: 27, specRef: 12, proKeys: 2.4 },
+      { cls: '狙击手', name: '猎人短弓', tier: 'mid', basicRef: 26, specRef: 11, proKeys: 2.1 },
+      { cls: '侦察兵', name: '疯狂牛奶', tier: 'mid', basicRef: 23, specRef: 9, proKeys: 1.6 },
+      { cls: '机枪手', name: '三明治', tier: 'mid', basicRef: 22, specRef: 8, proKeys: 1.4 },
+      { cls: '火焰兵', name: '燃素喷射器', tier: 'mid', basicRef: 20, specRef: 8, proKeys: 1.5 },
+      { cls: '全兵种', name: '火腿棒', tier: 'mid', basicRef: 28, specRef: 12, proKeys: 2.5 },
+      // 冷门梯队
+      { cls: '侦察兵', name: '自然之力', tier: 'low', basicRef: 9.5, specRef: 3.5, proKeys: 0.28 },
+      { cls: '侦察兵', name: '碳酸饮料枪', tier: 'low', basicRef: 7.5, specRef: 2.8, proKeys: 0.22 },
+      { cls: '士兵', name: '乞丐的火箭筒', tier: 'low', basicRef: 8.5, specRef: 3.2, proKeys: 0.25 },
+      { cls: '火焰兵', name: '火斧', tier: 'low', basicRef: 6.0, specRef: 2.0, proKeys: 0.16 },
+      { cls: '火焰兵', name: '强力千斤顶', tier: 'low', basicRef: 9.0, specRef: 3.4, proKeys: 0.27 },
+      { cls: '爆破手', name: '苏格兰阻力', tier: 'low', basicRef: 4.5, specRef: 1.5, proKeys: 0.11 },
+      { cls: '机枪手', name: '黄铜猛兽', tier: 'low', basicRef: 4.0, specRef: 1.3, proKeys: 0.10 },
+      { cls: '机枪手', name: '逃跑计划', tier: 'low', basicRef: 6.5, specRef: 2.2, proKeys: 0.18 },
+      { cls: '机枪手', name: '狂奔手套', tier: 'low', basicRef: 5.5, specRef: 1.8, proKeys: 0.14 },
+      { cls: '工程师', name: '救援游侠', tier: 'low', basicRef: 9.5, specRef: 3.6, proKeys: 0.29 },
+      { cls: '工程师', name: '牧马遥控器', tier: 'low', basicRef: 8.0, specRef: 2.8, proKeys: 0.22 },
+      { cls: '医生', name: '吸血针筒枪', tier: 'low', basicRef: 3.2, specRef: 1.1, proKeys: 0.08 },
+      { cls: '医生', name: '疫苗接种者', tier: 'low', basicRef: 9.0, specRef: 3.5, proKeys: 0.28 },
+      { cls: '狙击手', name: '清洁工的卡宾枪', tier: 'low', basicRef: 3.5, specRef: 1.2, proKeys: 0.09 },
+      { cls: '狙击手', name: '冲锋枪', tier: 'low', basicRef: 5.0, specRef: 1.8, proKeys: 0.14 },
+      { cls: '狙击手', name: '瓶手道', tier: 'low', basicRef: 10.0, specRef: 3.8, proKeys: 0.30 },
+      { cls: '间谍', name: '永生的回报', tier: 'low', basicRef: 6.0, specRef: 2.1, proKeys: 0.17 },
+      { cls: '间谍', name: '菱背响尾蛇', tier: 'low', basicRef: 7.5, specRef: 2.6, proKeys: 0.20 }
+    ];
+
+    // 小队剩余代金券官方 MvM 主题饰品池 (1.55–5.55 ref)
+    const SURPLUS_HATS = [
+      { name: '铁皮壶', cls: '士兵', ref: 1.55 },
+      { name: '锈铁死神', cls: '火焰兵', ref: 2.11 },
+      { name: '朴素的金属废料堆', cls: '全兵种', ref: 2.55 },
+      { name: '高耸的钛金属帽柱', cls: '全兵种', ref: 3.33 },
+      { name: '字节鸟嘴', cls: '医生', ref: 3.77 },
+      { name: '螺栓丛林帽', cls: '狙击手', ref: 1.88 },
+      { name: '机甲阿基米德', cls: '医生', ref: 5.55 },
+      { name: '机器人兄弟 3000', cls: '全兵种', ref: 4.44 }
+    ];
+
+    /* =========================================================================
+     * 2. WEB AUDIO 合成音效引擎
+     * ========================================================================= */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === 'click') {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(100, now + 0.06);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.08);
+      } else if (type === 'pop') {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.15);
+      } else if (type === 'rare') {
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.07);
+          gain.gain.setValueAtTime(0.14, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.34);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.35);
+        });
+      } else if (type === 'australium') {
+        const bass = ctx.createOscillator(), bGain = ctx.createGain();
+        bass.type = 'sine';
+        bass.frequency.setValueAtTime(110, now);
+        bass.frequency.exponentialRampToValueAtTime(55, now + 0.6);
+        bGain.gain.setValueAtTime(0.22, now);
+        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+        bass.connect(bGain); bGain.connect(ctx.destination);
+        bass.start(now); bass.stop(now + 0.66);
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          const t = now + i * 0.08;
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.11, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.72);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.74);
+        });
+      } else if (type === 'pan') {
+        [261.63, 329.63, 392.00, 523.25, 659.25, 1046.5, 1318.5].forEach((f, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = i % 2 === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 1.65);
+        });
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? '音效: 开' : '音效: 关';
+      if (soundEnabled) playSound('click');
+    }
+
+    /* =========================================================================
+     * 3. 存档状态与精确双轨换算函数
+     * ========================================================================= */
+    const STORAGE_KEY = 'tf2_mvm_calibrated_2026_v3';
+
+    let state = {
+      selectedTour: 'two_cities',
+      vouchers: 0,
+      includeVoucherCost: false,
+      rates: { ...DEFAULT_RATES },
+      totalTours: 0,
+      tourCounts: { two_cities: 0, mecha_engine: 0, gear_grinder: 0, steel_trap: 0, oil_spill: 0 },
+      totalTickets: 0,
+      totalVouchersUsed: 0,
+      totalLootKeys: 0,
+      dryStreak: 0,
+      aussieCount: 0,
+      panCount: 0,
+      history: [],
+      collection: {}
+    };
+
+    let currentTab = 'loot';
+    let historyFilter = 'all';
+    let currentCrates = [];
+    let isHunting = false;
+    let huntCancelled = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            rates: { ...DEFAULT_RATES, ...(parsed.rates || {}) },
+            tourCounts: { ...state.tourCounts, ...(parsed.tourCounts || {}) }
+          };
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.error(e); }
+    }
+
+    // 换算工具：keys -> 精确 "X 钥匙 Y.YY ref" 或 "Y.YY ref"
+    function formatKeysRef(keysVal) {
+      const rpk = state.rates.refPerKey || 83.88;
+      if (keysVal < 0.0001) return '0.00 ref';
+      if (keysVal >= 100) {
+        return `${Math.round(keysVal).toLocaleString()} 钥匙`;
+      }
+      if (keysVal < 1) {
+        return `${(keysVal * rpk).toFixed(2)} ref`;
+      }
+      const wholeKeys = Math.floor(keysVal);
+      const remRef = (keysVal - wholeKeys) * rpk;
+      if (remRef < 0.05) return `${wholeKeys} 钥匙`;
+      return `${wholeKeys} 钥匙 ${remRef.toFixed(2)} ref`;
+    }
+
+    function keysToCny(keysVal) {
+      return keysVal * (state.rates.keyCny || 11.50);
+    }
+
+    function formatCny(cnyVal) {
+      const abs = Math.abs(cnyVal);
+      if (abs >= 1000) return `¥${Math.round(abs).toLocaleString()}`;
+      return `¥${abs.toFixed(1)}`;
+    }
+
+    function getTicketCostKeys() {
+      if (state.rates.ticketMode === 'store') {
+        return state.rates.ticketStoreCny / state.rates.keyCny;
+      }
+      return state.rates.ticketRef / state.rates.refPerKey;
+    }
+
+    function getTicketCostCny() {
+      if (state.rates.ticketMode === 'store') {
+        return state.rates.ticketStoreCny;
+      }
+      return keysToCny(state.rates.ticketRef / state.rates.refPerKey);
+    }
+
+    function getVoucherCostKeys() {
+      return state.rates.voucherRef / state.rates.refPerKey;
+    }
+
+    function getTotalSpent() {
+      const ticketKeys = state.totalTickets * getTicketCostKeys();
+      const ticketCny = state.totalTickets * getTicketCostCny();
+      const vKeys = state.includeVoucherCost ? state.totalVouchersUsed * getVoucherCostKeys() : 0;
+      const vCny = state.includeVoucherCost ? keysToCny(vKeys) : 0;
+      return { keys: ticketKeys + vKeys, cny: ticketCny + vCny };
+    }
+
+    function getAussieKeys(w) {
+      return w.k + w.r / state.rates.refPerKey;
+    }
+
+    /* =========================================================================
+     * 4. 爆率结算引擎
+     * ========================================================================= */
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function pickWeightedAustralium() {
+      const total = AUSTRALIUM_WEAPONS.reduce((s, w) => s + w.weight, 0);
+      let r = Math.random() * total;
+      for (const w of AUSTRALIUM_WEAPONS) {
+        r -= w.weight;
+        if (r <= 0) return w;
+      }
+      return AUSTRALIUM_WEAPONS[0];
+    }
+
+    function simulateOneTour(tourId, vouchers) {
+      const tour = TOURS[tourId];
+      const rpk = state.rates.refPerKey;
+
+      state.totalTours += 1;
+      state.tourCounts[tourId] = (state.tourCounts[tourId] || 0) + 1;
+      state.totalTickets += tour.tickets;
+      state.totalVouchersUsed += vouchers;
+
+      const tourNum = state.totalTours;
+      const tourLoot = [];
+      const missionLoot = [];
+      let gotRare = false;
+      let gotPan = false;
+
+      if (tourId === 'two_cities') {
+        // 必出 1：普通「连杀工具包」
+        const w1 = pickRandom(KS_WEAPONS);
+        tourLoot.push({
+          uid: `it_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          category: 'other', quality: 'unique', qualityLabel: '独特',
+          cls: w1.cls, name: `连杀工具包：${w1.name}`, iconType: 'ks_basic',
+          keys: +(w1.basicRef / rpk).toFixed(4),
+          rateHint: '双城行动必出', src: 'STN.Trading / backpack.tf', tourNum
+        });
+
+        // 必出 2：中级「专业连杀工具包制造器」
+        const w2 = pickRandom(KS_WEAPONS);
+        const s2 = pickRandom(SHEENS);
+        tourLoot.push({
+          uid: `it_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          category: 'other', quality: 'specialized', qualityLabel: '独特（专业连杀）',
+          cls: w2.cls, name: `专业连杀工具包制造器：${w2.name}`, iconType: 'ks_spec',
+          sheen: s2,
+          keys: +((w2.specRef * s2.specMult) / rpk).toFixed(4),
+          rateHint: '双城行动必出', src: 'STN.Trading / backpack.tf', tourNum
+        });
+
+        // 约 25% 额外出：顶级「职业连杀工具包制造器」
+        if (Math.random() < 0.25) {
+          const w3 = pickRandom(KS_WEAPONS);
+          const s3 = pickRandom(SHEENS);
+          const k3 = pickRandom(KILLSTREAKERS);
+          let valKeys = w3.proKeys * s3.proMult * k3.mult;
+          if (w3.tier === 'hot' && valKeys > 42) valKeys = 42;
+          const proItem = {
+            uid: `it_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            category: 'pro', quality: 'professional', qualityLabel: '独特（职业连杀）',
+            cls: w3.cls, name: `职业连杀工具包制造器：${w3.name}`, iconType: 'ks_pro',
+            sheen: s3, killstreaker: k3,
+            keys: +valKeys.toFixed(4),
+            rateHint: '约 25.0% 概率掉落', src: 'backpack.tf / Steam 市场估算', tourNum
+          };
+          tourLoot.push(proItem);
+          recordHistory(proItem);
+        }
+
+        // 任务掉落：机器人零件（历经战火 1.22 ref，强化型 0.22 ref，20% 无瑕型 2.77 ref）
+        const bwCount = 3 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < bwCount; i++) {
+          const p = pickRandom(ROBOT_PARTS.battleworn);
+          missionLoot.push({ name: p.name, keys: p.ref / rpk, isBattleworn: true });
+        }
+        const rfCount = 2 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < rfCount; i++) {
+          const p = pickRandom(ROBOT_PARTS.reinforced);
+          missionLoot.push({ name: p.name, keys: p.ref / rpk });
+        }
+        if (Math.random() < 0.20) {
+          const pp = pickRandom(ROBOT_PARTS.pristine);
+          missionLoot.push({ name: pp.name, keys: pp.ref / rpk, isPristine: true });
+        }
+      } else {
+        // 机器人杀手行动（90% 普通 / 10% 稀有）
+        const bkW = pickRandom(BOTKILLER_WEAPONS);
+        const isRare = Math.random() < 0.10;
+        const bk = tour.botkiller;
+        const prefix = isRare ? bk.rare : bk.common;
+
+        let valKeys = 0;
+        if (tourId === 'oil_spill') valKeys = isRare ? bkW.oil_r : bkW.oil_c / rpk;
+        else if (tourId === 'steel_trap') valKeys = isRare ? bkW.steel_r : bkW.steel_c / rpk;
+        else if (tourId === 'mecha_engine') valKeys = isRare ? bkW.mecha_r : bkW.mecha_c / rpk;
+        else if (tourId === 'gear_grinder') valKeys = isRare ? bkW.gear_r / rpk : bkW.gear_c / rpk;
+
+        const bkItem = {
+          uid: `it_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          category: 'botkiller', quality: 'strange', qualityLabel: '奇异',
+          isRareBotkiller: isRare, cls: bkW.cls,
+          name: `奇异 ${prefix}机器人杀手${bkW.name} ${bk.mark}`,
+          iconType: isRare ? 'botkiller_rare' : 'botkiller',
+          keys: +valKeys.toFixed(4),
+          rateHint: isRare ? '10.0% 稀有款' : '90.0% 常规款',
+          src: 'STN.Trading 实时报价', tourNum
+        };
+        tourLoot.push(bkItem);
+        if (isRare) recordHistory(bkItem);
+      }
+
+      // 常规任务武器掉落 (0.05 ref)
+      const mw = pickRandom(KS_WEAPONS);
+      missionLoot.push({ name: `独特 ${mw.name}`, keys: 0.05 / rpk });
+
+      // 小队剩余代金券掉落（普通武器 0.05 ref，18% MvM 主题饰品 1.55–5.55 ref）
+      for (let v = 0; v < vouchers; v++) {
+        if (Math.random() < 0.18) {
+          const hat = pickRandom(SURPLUS_HATS);
+          missionLoot.push({ name: `[代金券] ${hat.name}`, keys: hat.ref / rpk, isSurplusHat: true });
+        } else {
+          const vw = pickRandom(KS_WEAPONS);
+          missionLoot.push({ name: `[代金券] 独特 ${vw.name}`, keys: 0.05 / rpk });
+        }
+      }
+
+      // 独立稀有判定：奇异 黄金平底锅（0.0053%）/ 奇异 澳元素武器（2.11%）
+      if (tour.canDropAussie) {
+        const roll = Math.random();
+        if (roll < 0.000053) {
+          gotRare = true;
+          gotPan = true;
+          state.panCount += 1;
+          state.dryStreak = 0;
+          const panItem = {
+            uid: `pan_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            itemId: GOLDEN_PAN.id, category: 'aussie', quality: 'golden_pan',
+            qualityLabel: '奇异（传说）', cls: GOLDEN_PAN.cls, name: GOLDEN_PAN.name,
+            iconType: 'golden_pan', keys: GOLDEN_PAN.k,
+            rateHint: '0.0053% 传说掉落', src: GOLDEN_PAN.src, tourNum
+          };
+          tourLoot.push(panItem);
+          recordCollection(GOLDEN_PAN.id, tourNum);
+          recordHistory(panItem);
+        } else if (roll < 0.000053 + 0.0211) {
+          gotRare = true;
+          state.aussieCount += 1;
+          state.dryStreak = 0;
+          const aus = pickWeightedAustralium();
+          const ausItem = {
+            uid: `aus_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            itemId: aus.id, category: 'aussie', quality: 'australium',
+            qualityLabel: '奇异（澳元素）', cls: aus.cls, name: aus.name,
+            iconType: 'australium', keys: +getAussieKeys(aus).toFixed(4),
+            rateHint: aus.id === 'aus_eyelander' ? '2.11% 澳元素池（斩首剑约占 1.5%）' : '2.11% 独立稀有判定',
+            src: aus.src, tourNum
+          };
+          tourLoot.push(ausItem);
+          recordCollection(aus.id, tourNum);
+          recordHistory(ausItem);
+        } else {
+          state.dryStreak += 1;
+        }
+      }
+
+      let totalKeys = 0;
+      tourLoot.forEach(i => totalKeys += i.keys);
+      missionLoot.forEach(i => totalKeys += i.keys);
+      state.totalLootKeys += totalKeys;
+
+      return { tourLoot, missionLoot, totalKeys, gotRare, gotPan, tourNum };
+    }
+
+    function recordCollection(itemId, tourNum) {
+      if (!state.collection[itemId]) state.collection[itemId] = { count: 1, firstTour: tourNum };
+      else state.collection[itemId].count += 1;
+    }
+
+    function recordHistory(item) {
+      state.history.unshift(item);
+      if (state.history.length > 250) {
+        const idx = state.history.findIndex((x, i) => i > 100 && x.category !== 'aussie');
+        if (idx !== -1) state.history.splice(idx, 1);
+        else state.history.pop();
+      }
+    }
+
+    /* =========================================================================
+     * 5. SVG 图标与 TF2 悬浮详情卡
+     * ========================================================================= */
+    function getItemSvg(type, sheenHex) {
+      switch (type) {
+        case 'golden_pan':
+          return `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_0_10px_rgba(245,197,66,0.9)]">
+            <defs><linearGradient id="gpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffbe0"/><stop offset="50%" stop-color="#F5C542"/><stop offset="100%" stop-color="#b57c08"/></linearGradient></defs>
+            <circle cx="25" cy="25" r="16" fill="url(#gpG)" stroke="#fff6b8" stroke-width="2.5"/>
+            <circle cx="25" cy="25" r="11" fill="#a67206" opacity="0.45"/>
+            <rect x="36" y="35" width="22" height="7" rx="3" transform="rotate(42 36 35)" fill="url(#gpG)" stroke="#fff6b8" stroke-width="1.5"/>
+            <path d="M18 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#ffffff"/>
+          </svg>`;
+        case 'australium':
+          return `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(245,197,66,0.7)]">
+            <defs><linearGradient id="ausG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b0"/><stop offset="50%" stop-color="#F5C542"/><stop offset="100%" stop-color="#9c6a09"/></linearGradient></defs>
+            <path d="M8 38 L22 24 L46 24 L56 18 L58 24 L48 32 L32 32 L26 44 L14 44 Z" fill="url(#ausG)" stroke="#ffe885" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="34" cy="28" r="3" fill="#4a3304"/>
+            <path d="M46 12l1.5 3.5L51 17l-3.5 1.5L46 22l-1.5-3.5L41 17l3.5-1.5z" fill="#fff7cc"/>
+          </svg>`;
+        case 'ks_pro':
+          return `<svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="10" y="12" width="44" height="40" rx="6" fill="#2d2318" stroke="#E4AE39" stroke-width="2.5"/>
+            <path d="M18 42 L28 24 L36 34 L46 18" fill="none" stroke="${sheenHex || '#E4AE39'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="46" cy="18" r="4" fill="#ffe875"/>
+          </svg>`;
+        case 'ks_spec':
+          return `<svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="10" y="12" width="44" height="40" rx="6" fill="#261d2b" stroke="#8650AC" stroke-width="2.5"/>
+            <path d="M16 32 H48 M32 18 V46" stroke="${sheenHex || '#b47ede'}" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="6" fill="${sheenHex || '#b47ede'}" opacity="0.5"/>
+          </svg>`;
+        case 'ks_basic':
+          return `<svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="12" y="14" width="40" height="36" rx="5" fill="#2b251e" stroke="#a69982" stroke-width="2.2"/>
+            <path d="M22 32 L29 39 L43 24" fill="none" stroke="#FFD700" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+        default:
+          const bkColor = type === 'botkiller_rare' ? '#F5C542' : '#b0bec5';
+          return `<svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="16" y="12" width="32" height="30" rx="6" fill="${bkColor}" stroke="#241f1b" stroke-width="2.5"/>
+            <circle cx="26" cy="26" r="4.5" fill="#1a1714"/><circle cx="38" cy="26" r="4.5" fill="#1a1714"/>
+            <circle cx="26" cy="26" r="2" fill="#e53935"/><circle cx="38" cy="26" r="2" fill="#e53935"/>
+            <rect x="24" y="35" width="16" height="3" rx="1" fill="#1a1714"/>
+            <path d="M24 44 L24 52 M32 44 L32 52 M40 44 L40 52" stroke="#685c4e" stroke-width="3" stroke-linecap="round"/>
+          </svg>`;
+      }
+    }
+
+    function getCrateSvg(isGoldHint) {
+      const border = isGoldHint ? '#F5C542' : '#685c4e';
+      const lock = isGoldHint ? '#ffe875' : '#CF6A32';
+      return `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto">
+        <rect x="8" y="14" width="48" height="38" rx="5" fill="#382e24" stroke="${border}" stroke-width="2.5"/>
+        <path d="M8 26 H56 M24 14 V52 M40 14 V52" stroke="${border}" stroke-width="2"/>
+        <rect x="27" y="22" width="10" height="9" rx="2" fill="${lock}"/>
+      </svg>`;
+    }
+
+    const tooltipEl = document.getElementById('tf2Tooltip');
+    function showTooltip(e, itemJson) {
+      const item = JSON.parse(decodeURIComponent(itemJson));
+      const titleColor = item.quality === 'golden_pan' || item.quality === 'australium' ? '#F5C542'
+        : item.quality === 'strange' ? '#CF6A32'
+        : item.quality === 'professional' ? '#E4AE39'
+        : item.quality === 'specialized' ? '#c58af2' : '#FFD700';
+
+      tooltipEl.innerHTML = `
+        <div class="text-sm font-extrabold" style="color:${titleColor}">${item.name}</div>
+        <div class="text-[11px] text-[#a69982] mt-1">品质：${item.qualityLabel || '独特'} · 兵种：${item.cls || '全兵种'}</div>
+        ${item.sheen ? `<div class="mt-1.5 flex items-center gap-1.5 text-xs text-[#ece3cc]">
+          <span class="w-3 h-3 rounded-sm border border-white/40 inline-block" style="background:${item.sheen.gradient}"></span>
+          <span>武器光泽：${item.sheen.name}</span>
+        </div>` : ''}
+        ${item.killstreaker ? `<div class="text-xs text-[#E4AE39] mt-0.5">连杀特效：${item.killstreaker.name}</div>` : ''}
+        <div class="mt-2 pt-1.5 border-t border-[#3d352c] space-y-0.5">
+          <div class="text-xs font-bold text-[#FFD700]">市场估值：${formatKeysRef(item.keys)}（约 ${formatCny(keysToCny(item.keys))}）</div>
+          ${item.rateHint ? `<div class="text-[10px] text-[#b8ab96]">爆率说明：${item.rateHint}</div>` : ''}
+          ${item.src ? `<div class="text-[10px] text-[#8c806c]">行情来源：${item.src}</div>` : ''}
+        </div>
+      `;
+      tooltipEl.style.display = 'block';
+      moveTooltip(e);
+    }
+
+    function moveTooltip(e) {
+      const x = Math.min(window.innerWidth - 315, e.clientX + 14);
+      const y = Math.min(window.innerHeight - 170, e.clientY + 14);
+      tooltipEl.style.left = x + 'px';
+      tooltipEl.style.top = y + 'px';
+    }
+
+    function hideTooltip() { tooltipEl.style.display = 'none'; }
+
+    /* =========================================================================
+     * 6. 界面渲染
+     * ========================================================================= */
+    function renderRateControls() {
+      document.getElementById('headerRefRate').textContent = state.rates.refPerKey.toFixed(2);
+      document.getElementById('inputRefPerKey').value = state.rates.refPerKey;
+      document.getElementById('inputKeyCny').value = state.rates.keyCny;
+
+      const isCash = state.rates.cnyPreset === 'cash';
+      const isSteam = state.rates.cnyPreset === 'steam';
+      document.getElementById('quickRateCash').className = `px-2.5 py-1 rounded-md transition-colors ${isCash ? 'bg-[#CF6A32] text-white' : 'text-[#a69982] hover:text-[#ece3cc]'}`;
+      document.getElementById('quickRateSteam').className = `px-2.5 py-1 rounded-md transition-colors ${isSteam ? 'bg-[#CF6A32] text-white' : 'text-[#a69982] hover:text-[#ece3cc]'}`;
+      document.getElementById('btnPresetCash').className = `flex-1 py-1 rounded text-[11px] font-bold ${isCash ? 'bg-[#CF6A32] text-white' : 'bg-[#1a1714] text-[#a69982] border border-[#4d4338]'}`;
+      document.getElementById('btnPresetSteam').className = `flex-1 py-1 rounded text-[11px] font-bold ${isSteam ? 'bg-[#CF6A32] text-white' : 'bg-[#1a1714] text-[#a69982] border border-[#4d4338]'}`;
+
+      const isStn = state.rates.ticketMode === 'stn';
+      document.getElementById('btnTicketStn').className = `text-left px-2.5 py-1.5 rounded text-xs font-bold ${isStn ? 'bg-[#CF6A32] text-white' : 'bg-[#1a1714] text-[#a69982] border border-[#4d4338]'}`;
+      document.getElementById('btnTicketStore').className = `text-left px-2.5 py-1.5 rounded text-xs font-bold ${!isStn ? 'bg-[#CF6A32] text-white' : 'bg-[#1a1714] text-[#a69982] border border-[#4d4338]'}`;
+    }
+
+    function renderTourCards() {
+      const container = document.getElementById('tourCardsContainer');
+      const ticketCny = getTicketCostCny();
+      container.innerHTML = Object.values(TOURS).map(t => {
+        const active = state.selectedTour === t.id;
+        const count = state.tourCounts[t.id] || 0;
+        const costCny = (t.tickets * ticketCny).toFixed(1);
+        return `
+          <button onclick="selectTour('${t.id}')" class="text-left p-3.5 rounded-xl border-2 transition-all relative ${
+            active
+              ? 'bg-[#3b332b] border-[#CF6A32] shadow-[0_0_15px_rgba(207,106,50,0.28)]'
+              : 'bg-[#28231e] border-[#423a31] hover:border-[#685c4e]'
+          }">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-[#1a1714]" style="color:${t.diffColor}">${t.difficulty} · ${t.missions} 关</span>
+              ${t.recommended ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#CF6A32] text-white">人气最高</span>' : ''}
+              ${!t.canDropAussie ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#b8383b]/30 text-[#ff9999] border border-[#b8383b]/50">无澳元素</span>' : ''}
+            </div>
+            <div class="text-sm font-black text-[#ece3cc]">${t.name}</div>
+            <div class="text-[11px] text-[#a69982] mt-0.5 line-clamp-1">${t.desc}</div>
+            <div class="mt-2 pt-2 border-t border-[#423a31] flex items-center justify-between text-xs">
+              <span class="font-bold text-[#FFD700]">${t.tickets} 张门票 (¥${costCny})</span>
+              <span class="text-[#a69982]">${count} 轮</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStageHeader() {
+      const t = TOURS[state.selectedTour];
+      const count = state.tourCounts[t.id] || 0;
+      const keys = t.tickets * getTicketCostKeys();
+      const cny = t.tickets * getTicketCostCny();
+
+      document.getElementById('stageTourName').textContent = t.name;
+      document.getElementById('stageTourBadge').textContent = `第 ${count} 轮服役之旅`;
+      document.getElementById('stageTourSub').textContent = `${t.difficulty} · ${t.missions} 关 · 消耗 ${t.tickets} 张门票（${formatKeysRef(keys)} ≈ ¥${cny.toFixed(1)}）`;
+      document.getElementById('btnRunOneCost').textContent = `${t.tickets} 张门票`;
+
+      const notice = document.getElementById('oilSpillNotice');
+      const huntAussie = document.getElementById('btnHuntAussie');
+      const huntPan = document.getElementById('btnHuntPan');
+      if (!t.canDropAussie) {
+        notice.classList.remove('hidden');
+        huntAussie.disabled = true;
+        huntPan.disabled = true;
+      } else {
+        notice.classList.add('hidden');
+        if (!isHunting) { huntAussie.disabled = false; huntPan.disabled = false; }
+      }
+
+      document.getElementById('stageBadgeIcon').innerHTML = `
+        <svg viewBox="0 0 48 48" class="w-8 h-8">
+          <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" fill="#362e26" stroke="${t.diffColor}" stroke-width="2.5"/>
+          <text x="24" y="29" text-anchor="middle" fill="#ece3cc" font-size="13" font-weight="900">${t.tickets}票</text>
+        </svg>
+      `;
+    }
+
+    function renderDashboard() {
+      const spent = getTotalSpent();
+      const lootCny = keysToCny(state.totalLootKeys);
+      const netCny = lootCny - spent.cny;
+      const roi = spent.cny > 0 ? (lootCny / spent.cny) * 100 : 0;
+      const aussieRate = state.totalTours > 0 ? (state.aussieCount / state.totalTours) * 100 : 0;
+
+      document.getElementById('statTotalTours').textContent = `${state.totalTours.toLocaleString()} 轮`;
+      document.getElementById('statDryStreak').textContent = `已连续 ${state.dryStreak} 轮未出澳`;
+      document.getElementById('statSpentCny').textContent = formatCny(spent.cny);
+      document.getElementById('statSpentSub').textContent = `${state.totalTickets.toLocaleString()} 张票 · ${formatKeysRef(spent.keys)}`;
+      document.getElementById('statLootCny').textContent = formatCny(lootCny);
+      document.getElementById('statLootKeys').textContent = formatKeysRef(state.totalLootKeys);
+
+      const pnlEl = document.getElementById('statNetPnl');
+      pnlEl.textContent = `${netCny >= 0 ? '+' : '-'}${formatCny(netCny)}`;
+      pnlEl.className = `text-xl sm:text-2xl font-black mt-0.5 ${netCny >= 0 ? 'text-[#7cd968]' : 'text-[#ef6c6c]'}`;
+      document.getElementById('statRoi').textContent = `回报率 ${roi.toFixed(1)}%`;
+
+      document.getElementById('statAussieCount').textContent = state.aussieCount.toLocaleString();
+      document.getElementById('statAussieRate').textContent = `实测出货率 ${aussieRate.toFixed(2)}%`;
+      document.getElementById('statPanCount').textContent = state.panCount.toLocaleString();
+
+      // Ledger Tab
+      document.getElementById('ledgerSpent').textContent = `${formatCny(spent.cny)}（${formatKeysRef(spent.keys)}）`;
+      document.getElementById('ledgerTickets').textContent = `门票 ${state.totalTickets.toLocaleString()} 张${state.includeVoucherCost ? ` + 代金券 ${state.totalVouchersUsed} 张` : '（未计入代金券成本）'}`;
+      document.getElementById('ledgerValue').textContent = `${formatCny(lootCny)}（${formatKeysRef(state.totalLootKeys)}）`;
+      document.getElementById('ledgerRateInfo').textContent = `当前汇率：1 钥匙 = ${state.rates.refPerKey} ref = ¥${state.rates.keyCny.toFixed(2)}`;
+      const lp = document.getElementById('ledgerPnl');
+      lp.textContent = `${netCny >= 0 ? '+' : '-'}${formatCny(netCny)}（ROI ${roi.toFixed(1)}%）`;
+      lp.className = `text-lg sm:text-xl font-black mt-1 ${netCny >= 0 ? 'text-[#7cd968]' : 'text-[#ef6c6c]'}`;
+      document.getElementById('ledgerToursBreakdown').textContent = `累计完成 ${state.totalTours.toLocaleString()} 轮服役之旅`;
+
+      const unlocked = Object.keys(state.collection).length;
+      document.getElementById('tabCollectionCount').textContent = `${unlocked}/20`;
+      document.getElementById('collectionProgressText').textContent = `已解锁 ${unlocked} / 20`;
+      document.getElementById('tabHistoryCount').textContent = state.history.length;
+    }
+
+    function buildLootCardHtml(item, showTourNum = false) {
+      let cardClass = 'bg-[#2c2620] border-[#52483e]';
+      let titleColor = '#FFD700';
+      if (item.quality === 'golden_pan') { cardClass = 'golden-pan-card'; titleColor = '#fff8c4'; }
+      else if (item.quality === 'australium') { cardClass = 'australium-card'; titleColor = '#F5C542'; }
+      else if (item.quality === 'professional') { cardClass = 'bg-[#332a1d] border-[#E4AE39] shadow-[0_0_12px_rgba(228,174,57,0.25)]'; titleColor = '#E4AE39'; }
+      else if (item.quality === 'specialized') { cardClass = 'bg-[#2b2230] border-[#8650AC]'; titleColor = '#c58af2'; }
+      else if (item.quality === 'strange') { cardClass = 'bg-[#2e241d] border-[#CF6A32]'; titleColor = '#CF6A32'; }
+
+      const encoded = encodeURIComponent(JSON.stringify(item));
+      const sheenHtml = item.sheen
+        ? `<div class="mt-2 flex items-center gap-1.5 text-[11px] text-[#ece3cc]">
+             <span class="w-3 h-3 rounded-sm border border-white/40 inline-block shrink-0" style="background:${item.sheen.gradient}"></span>
+             <span class="truncate">${item.sheen.name}${item.killstreaker ? ' · ' + item.killstreaker.name : ''}</span>
+           </div>`
+        : '';
+
+      return `
+        <div onmouseenter="showTooltip(event, '${encoded}')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()"
+             class="rounded-xl border-2 p-3.5 flex flex-col justify-between animate-item-pop cursor-default ${cardClass}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="shrink-0">${getItemSvg(item.iconType, item.sheen?.hex)}</div>
+            <div class="text-right min-w-0">
+              <div class="text-[11px] font-black px-2 py-0.5 rounded bg-black/45 text-[#FFD700] truncate">${formatKeysRef(item.keys)}</div>
+              <div class="text-[10px] text-[#d4cbb8] mt-0.5">约 ${formatCny(keysToCny(item.keys))}</div>
+            </div>
+          </div>
+          <div class="mt-2.5">
+            <div class="text-sm font-extrabold leading-snug" style="color:${titleColor}">${item.name}</div>
+            <div class="text-[11px] text-[#a69982] mt-0.5">${item.cls} · ${item.qualityLabel}</div>
+            ${sheenHtml}
+            ${showTourNum ? `<div class="text-[10px] text-[#8c806c] mt-1.5">第 ${item.tourNum} 轮获得</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMissionChips(missionLoot) {
+      const totalKeys = missionLoot.reduce((s, i) => s + i.keys, 0);
+      document.getElementById('missionLootValue').textContent = `任务掉落小计：${formatKeysRef(totalKeys)}（约 ${formatCny(keysToCny(totalKeys))}）`;
+      document.getElementById('missionLootRow').innerHTML = missionLoot.map(m => {
+        const cls = m.isPristine || m.isSurplusHat
+          ? 'border-[#FFD700]/60 text-[#ffe066]'
+          : m.isBattleworn ? 'border-[#CF6A32]/50 text-[#f2b58f]' : 'border-[#4d4338] text-[#c9bfa9]';
+        return `<span class="text-xs px-2.5 py-1 rounded-lg bg-[#221d19] border ${cls} inline-flex items-center gap-1.5">
+          <span>${m.name}</span>
+          <span class="text-[10px] opacity-75">${formatKeysRef(m.keys)}</span>
+        </span>`;
+      }).join('');
+    }
+
+    function renderCollection() {
+      const container = document.getElementById('collectionContainer');
+      const groups = [
+        { title: '全兵种（传说掉落）', items: [{ ...GOLDEN_PAN, isPan: true }] },
+        ...CLASSES.map(c => ({
+          title: c,
+          items: AUSTRALIUM_WEAPONS.filter(w => w.cls === c).map(w => ({ ...w, isPan: false }))
+        }))
+      ];
+
+      container.innerHTML = groups.map(g => `
+        <div class="mann-panel-dark p-3.5">
+          <div class="text-xs font-extrabold text-[#a69982] mb-2.5 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 rounded-sm bg-[#F5C542] inline-block"></span>
+            <span>${g.title}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+            ${g.items.map(t => {
+              const rec = state.collection[t.id];
+              const kVal = t.isPan ? t.k : getAussieKeys(t);
+              const priceStr = `${formatKeysRef(kVal)} ≈ ${formatCny(keysToCny(kVal))}`;
+              if (rec) {
+                return `
+                  <div class="rounded-xl p-3 border-2 ${t.isPan ? 'golden-pan-card' : 'australium-card'} flex items-center gap-3">
+                    <div class="shrink-0">${getItemSvg(t.isPan ? 'golden_pan' : 'australium')}</div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-black text-[#fff3b0] truncate">${t.name}</div>
+                      <div class="text-[11px] text-[#ffe066] mt-0.5">已出货 ${rec.count} 次 · 首次第 ${rec.firstTour} 轮</div>
+                      <div class="text-[10px] text-[#e0c982] truncate">${priceStr}</div>
+                    </div>
+                  </div>
+                `;
+              }
+              return `
+                <div class="rounded-xl p-3 border-2 border-[#3b332b] bg-[#1e1a16] opacity-55 flex items-center gap-3">
+                  <div class="shrink-0 grayscale opacity-40">${getItemSvg(t.isPan ? 'golden_pan' : 'australium')}</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#a69982] truncate">${t.name}</div>
+                    <div class="text-[11px] text-[#706556] mt-0.5 truncate">未解锁 · ${priceStr}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPriceTables() {
+      const tbody = document.getElementById('priceTableAussieBody');
+      const allRare = [
+        { ...GOLDEN_PAN, isPan: true },
+        ...AUSTRALIUM_WEAPONS.map(w => ({ ...w, isPan: false }))
+      ];
+      tbody.innerHTML = allRare.map(w => {
+        const kVal = w.isPan ? w.k : getAussieKeys(w);
+        return `
+          <tr class="${w.isPan ? 'bg-[#3d2d08]/40' : ''}">
+            <td class="py-2 pr-3 font-bold ${w.isPan ? 'text-[#ffe875]' : 'text-[#F5C542]'}">${w.name}</td>
+            <td class="py-2 pr-3 text-[#a69982]">${w.cls}</td>
+            <td class="py-2 pr-3 font-mono font-bold text-[#ece3cc]">${formatKeysRef(kVal)}</td>
+            <td class="py-2 pr-3 font-mono font-bold text-[#FFD700]">${formatCny(keysToCny(kVal))}</td>
+            <td class="py-2 text-[11px] text-[#8c806c]">${w.src}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const partsBody = document.getElementById('priceTablePartsBody');
+      const partsRows = [
+        { label: '历经战火的机器人零件（KB-808 / 嘲讽处理器 / 烧钱炉）', ref: 1.22, color: 'text-[#f2b58f]' },
+        { label: '强化型机器人零件（炸弹稳定器 / 情绪抑制器 / 引擎核心）', ref: 0.22, color: 'text-[#a69982]' },
+        { label: '无瑕型机器人零件（脑洞灯泡 / 货币消化器）', ref: 2.77, color: 'text-[#ffe066]' }
+      ];
+      partsBody.innerHTML = partsRows.map(p => `
+        <tr>
+          <td class="py-2 pr-2 font-semibold ${p.color}">${p.label}</td>
+          <td class="py-2 pr-2 font-mono font-bold text-[#ece3cc]">${p.ref.toFixed(2)} ref</td>
+          <td class="py-2 font-mono text-[#FFD700]">¥${keysToCny(p.ref / state.rates.refPerKey).toFixed(2)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderHistory() {
+      const grid = document.getElementById('historyGrid');
+      const items = state.history.filter(it => historyFilter === 'all' || it.category === historyFilter);
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-[#a69982]">暂无该分类的高价值掉落记录。</div>`;
+        return;
+      }
+      grid.innerHTML = items.slice(0, 60).map(it => buildLootCardHtml(it, true)).join('');
+    }
+
+    function renderAll() {
+      renderRateControls();
+      renderTourCards();
+      renderStageHeader();
+      renderDashboard();
+      renderCollection();
+      renderPriceTables();
+      renderHistory();
+    }
+
+    /* =========================================================================
+     * 7. 汇率与设置交互
+     * ========================================================================= */
+    function setCnyPreset(mode) {
+      state.rates.cnyPreset = mode;
+      state.rates.keyCny = mode === 'cash' ? 11.50 : 14.70;
+      playSound('click');
+      saveState();
+      renderAll();
+    }
+
+    function setTicketMode(mode) {
+      state.rates.ticketMode = mode;
+      playSound('click');
+      saveState();
+      renderAll();
+    }
+
+    function updateCustomRates() {
+      const rpk = parseFloat(document.getElementById('inputRefPerKey').value);
+      const kcny = parseFloat(document.getElementById('inputKeyCny').value);
+      if (rpk >= 10 && rpk <= 500) state.rates.refPerKey = rpk;
+      if (kcny >= 1 && kcny <= 100) {
+        state.rates.keyCny = kcny;
+        state.rates.cnyPreset = Math.abs(kcny - 11.5) < 0.01 ? 'cash' : Math.abs(kcny - 14.7) < 0.01 ? 'steam' : 'custom';
+      }
+      saveState();
+      renderAll();
+    }
+
+    function resetDefaultRates() {
+      state.rates = { ...DEFAULT_RATES };
+      playSound('click');
+      saveState();
+      renderAll();
+    }
+
+    function selectTour(tourId) {
+      if (isHunting) return;
+      state.selectedTour = tourId;
+      playSound('click');
+      saveState();
+      renderTourCards();
+      renderStageHeader();
+    }
+
+    function updateVoucherCount(val) {
+      state.vouchers = parseInt(val, 10) || 0;
+      saveState();
+    }
+
+    function toggleVoucherCost(checked) {
+      state.includeVoucherCost = checked;
+      saveState();
+      renderDashboard();
+    }
+
+    /* =========================================================================
+     * 8. 开箱动画、批量模拟与寻锅模式
+     * ========================================================================= */
+    function showGoldenPanBanner(subText) {
+      document.getElementById('goldenPanBannerSub').textContent = subText;
+      document.getElementById('goldenPanBanner').classList.remove('hidden');
+    }
+    function hideGoldenPanBanner() { document.getElementById('goldenPanBanner').classList.add('hidden'); }
+
+    function startSingleTour() {
+      if (isHunting) return;
+      playSound('click');
+      const res = simulateOneTour(state.selectedTour, state.vouchers);
+      saveState();
+
+      document.getElementById('stageEmptyState').classList.add('hidden');
+      document.getElementById('stageActiveContent').classList.remove('hidden');
+
+      const boxCount = res.tourLoot.length;
+      const hintEl = document.getElementById('crateCountHint');
+      if (state.selectedTour === 'two_cities') {
+        if (boxCount === 4) hintEl.textContent = '🔥 发现第 4 个额外战利品箱！必出职业连杀制造器 + 澳元素/黄金平底锅！';
+        else if (boxCount === 3) hintEl.textContent = '⚡ 发现第 3 个战利品箱！职业连杀制造器或澳元素就在其中！';
+        else hintEl.textContent = '2 个标准战利品箱（点击箱子逐个开启）';
+      } else {
+        hintEl.textContent = boxCount >= 2 ? '✨ 发现额外战利品箱！必出奇异 澳元素武器或黄金平底锅！' : '1 个服役之旅战利品箱（点击开启）';
+      }
+
+      document.getElementById('lastTourSummary').textContent = `第 ${res.tourNum} 轮 · 总估值 ${formatKeysRef(res.totalKeys)} (约 ${formatCny(keysToCny(res.totalKeys))})`;
+      renderMissionChips(res.missionLoot);
+
+      currentCrates = res.tourLoot.map(item => ({ item, opened: false }));
+      document.getElementById('btnOpenAllCrates').classList.remove('hidden');
+      renderInteractiveCrates();
+      renderAll();
+    }
+
+    function renderInteractiveCrates() {
+      const row = document.getElementById('tourLootRow');
+      row.innerHTML = currentCrates.map((slot, idx) => {
+        if (slot.opened) return buildLootCardHtml(slot.item);
+        const isBonusCrate = (state.selectedTour === 'two_cities' && idx >= 2) || (state.selectedTour !== 'two_cities' && idx >= 1);
+        return `
+          <button onclick="openSingleCrate(${idx})"
+                  class="rounded-xl border-2 ${isBonusCrate ? 'border-[#F5C542] bg-[#362c1b] shadow-[0_0_16px_rgba(245,197,66,0.28)]' : 'border-[#5a4f43] bg-[#2a241e] hover:border-[#827362]'} p-5 flex flex-col items-center justify-center min-h-[150px] transition-all hover:-translate-y-0.5 cursor-pointer">
+            ${getCrateSvg(isBonusCrate)}
+            <div class="text-xs font-extrabold ${isBonusCrate ? 'text-[#ffe875]' : 'text-[#ece3cc]'} mt-2">
+              ${isBonusCrate ? `✨ 第 ${idx + 1} 号额外战利品箱` : `战利品箱 #${idx + 1}`}
+            </div>
+            <div class="text-[11px] text-[#a69982] mt-0.5">点击开启</div>
+          </button>
+        `;
+      }).join('');
+
+      if (currentCrates.every(c => c.opened)) {
+        document.getElementById('btnOpenAllCrates').classList.add('hidden');
+      }
+    }
+
+    function openSingleCrate(idx) {
+      const slot = currentCrates[idx];
+      if (!slot || slot.opened) return;
+      slot.opened = true;
+      const item = slot.item;
+      if (item.quality === 'golden_pan') {
+        playSound('pan');
+        showGoldenPanBanner(`在第 ${item.tourNum} 轮服役之旅中一发入魂！估值约 ${formatCny(keysToCny(item.keys))}！`);
+      } else if (item.quality === 'australium') playSound('australium');
+      else if (item.quality === 'professional' || item.isRareBotkiller) playSound('rare');
+      else playSound('pop');
+      renderInteractiveCrates();
+    }
+
+    function openAllRemainingCrates() {
+      let bestSound = 'pop', panItem = null;
+      currentCrates.forEach(slot => {
+        if (!slot.opened) {
+          slot.opened = true;
+          const q = slot.item.quality;
+          if (q === 'golden_pan') { bestSound = 'pan'; panItem = slot.item; }
+          else if (q === 'australium' && bestSound !== 'pan') bestSound = 'australium';
+          else if ((q === 'professional' || slot.item.isRareBotkiller) && bestSound === 'pop') bestSound = 'rare';
+        }
+      });
+      playSound(bestSound);
+      if (panItem) showGoldenPanBanner(`在第 ${panItem.tourNum} 轮服役之旅中一发入魂！估值约 ${formatCny(keysToCny(panItem.keys))}！`);
+      renderInteractiveCrates();
+    }
+
+    function runBatchTours(count) {
+      if (isHunting) return;
+      playSound('click');
+      let lastRes = null, bestItem = null, batchAussie = 0, batchPan = 0, batchKeys = 0;
+
+      for (let i = 0; i < count; i++) {
+        const res = simulateOneTour(state.selectedTour, state.vouchers);
+        lastRes = res;
+        batchKeys += res.totalKeys;
+        if (res.gotPan) batchPan++;
+        else if (res.gotRare) batchAussie++;
+        res.tourLoot.forEach(it => { if (!bestItem || it.keys > bestItem.keys) bestItem = it; });
+      }
+
+      saveState();
+      document.getElementById('stageEmptyState').classList.add('hidden');
+      document.getElementById('stageActiveContent').classList.remove('hidden');
+      document.getElementById('btnOpenAllCrates').classList.add('hidden');
+
+      document.getElementById('crateCountHint').textContent = `批量完成 ${count} 轮 · 出澳元素 ${batchAussie} 次 · 出黄金平底锅 ${batchPan} 次`;
+      document.getElementById('lastTourSummary').textContent = `${count} 轮总估值 ${formatKeysRef(batchKeys)}（约 ${formatCny(keysToCny(batchKeys))}）`;
+
+      const display = bestItem ? [bestItem, ...lastRes.tourLoot.filter(x => x.uid !== bestItem.uid).slice(0, 3)] : lastRes.tourLoot;
+      document.getElementById('tourLootRow').innerHTML = display.map(it => buildLootCardHtml(it)).join('');
+      renderMissionChips(lastRes.missionLoot);
+
+      if (batchPan > 0) { playSound('pan'); showGoldenPanBanner(`在连刷 ${count} 轮中喜提 奇异 黄金平底锅！`); }
+      else if (batchAussie > 0) playSound('australium');
+      else playSound('pop');
+      renderAll();
+    }
+
+    function setControlsDisabled(disabled) {
+      ['btnRunOne', 'btnRun10', 'btnRun100', 'btnHuntAussie', 'btnHuntPan'].forEach(id => {
+        document.getElementById(id).disabled = disabled;
+      });
+      if (!disabled) renderStageHeader();
+    }
+
+    function huntUntilRare(target) {
+      if (isHunting || !TOURS[state.selectedTour].canDropAussie) return;
+      isHunting = true;
+      huntCancelled = false;
+      setControlsDisabled(true);
+      playSound('click');
+
+      const box = document.getElementById('huntProgressBox');
+      const statusText = document.getElementById('huntStatusText');
+      const liveStats = document.getElementById('huntLiveStats');
+      const bar = document.getElementById('huntProgressBar');
+      box.classList.remove('hidden');
+
+      const tourId = state.selectedTour;
+      const tourCostCny = TOURS[tourId].tickets * getTicketCostCny();
+      let simulated = 0;
+      const chunkSize = target === 'pan' ? 450 : 25;
+
+      statusText.textContent = target === 'pan'
+        ? '正在高速模拟挑战 奇异 黄金平底锅（0.0053% 概率）...'
+        : '正在高速模拟直到刷出 奇异 澳元素武器（2.11% 概率）...';
+
+      function step() {
+        if (huntCancelled) { finishHunt(null, simulated, false); return; }
+        let found = null;
+        for (let i = 0; i < chunkSize; i++) {
+          const res = simulateOneTour(tourId, state.vouchers);
+          simulated++;
+          if ((target === 'pan' && res.gotPan) || (target === 'australium' && res.gotRare)) { found = res; break; }
+        }
+        const pct = target === 'pan' ? Math.min(98, (simulated / 18868) * 100) : Math.min(98, (simulated / 48) * 100);
+        bar.style.width = `${Math.max(4, pct)}%`;
+        liveStats.textContent = `本次已模拟 ${simulated.toLocaleString()} 轮 · 门票成本约 ${formatCny(simulated * tourCostCny)}`;
+
+        if (found) finishHunt(found, simulated, true);
+        else { renderDashboard(); requestAnimationFrame(step); }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function cancelHunt() { huntCancelled = true; }
+
+    function finishHunt(foundRes, simulated, success) {
+      isHunting = false;
+      setControlsDisabled(false);
+      document.getElementById('huntProgressBox').classList.add('hidden');
+      saveState();
+
+      if (success && foundRes) {
+        document.getElementById('stageEmptyState').classList.add('hidden');
+        document.getElementById('stageActiveContent').classList.remove('hidden');
+        document.getElementById('btnOpenAllCrates').classList.add('hidden');
+
+        const costCny = simulated * TOURS[state.selectedTour].tickets * getTicketCostCny();
+        document.getElementById('crateCountHint').textContent = foundRes.gotPan
+          ? `🎉 耗时 ${simulated.toLocaleString()} 轮（${formatCny(costCny)}）刷出 奇异 黄金平底锅！`
+          : `✨ 耗时 ${simulated.toLocaleString()} 轮（${formatCny(costCny)}）刷出 奇异 澳元素武器！`;
+        document.getElementById('lastTourSummary').textContent = `第 ${foundRes.tourNum} 轮`;
+
+        document.getElementById('tourLootRow').innerHTML = foundRes.tourLoot.map(it => buildLootCardHtml(it)).join('');
+        renderMissionChips(foundRes.missionLoot);
+
+        if (foundRes.gotPan) {
+          playSound('pan');
+          showGoldenPanBanner(`本次挑战耗时 ${simulated.toLocaleString()} 轮，门票成本约 ${formatCny(costCny)}！`);
+        } else playSound('australium');
+      }
+      renderAll();
+    }
+
+    /* =========================================================================
+     * 9. 标签页切换、筛选与重置
+     * ========================================================================= */
+    function switchTab(tab) {
+      currentTab = tab;
+      ['loot', 'collection', 'ledger', 'prices', 'rates'].forEach(t => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        const panel = document.getElementById(`tabPanel-${t}`);
+        if (t === tab) {
+          btn.className = 'tab-btn px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-extrabold border-b-2 border-[#CF6A32] text-[#ece3cc] bg-[#2f2923]';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'tab-btn px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#a69982] hover:text-[#ece3cc]';
+          panel.classList.add('hidden');
+        }
+      });
+      playSound('click');
+    }
+
+    function setHistoryFilter(filter) {
+      historyFilter = filter;
+      document.querySelectorAll('.h-filter-btn').forEach(btn => {
+        btn.className = btn.dataset.hfilter === filter
+          ? 'h-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#CF6A32] text-white'
+          : 'h-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#211c18] text-[#a69982] border border-[#4d4338]';
+      });
+      renderHistory();
+    }
+
+    function openResetModal() { document.getElementById('resetModal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('resetModal').classList.add('hidden'); }
+
+    function confirmReset() {
+      const savedRates = { ...state.rates };
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        selectedTour: 'two_cities', vouchers: 0, includeVoucherCost: false,
+        rates: savedRates, totalTours: 0,
+        tourCounts: { two_cities: 0, mecha_engine: 0, gear_grinder: 0, steel_trap: 0, oil_spill: 0 },
+        totalTickets: 0, totalVouchersUsed: 0, totalLootKeys: 0,
+        dryStreak: 0, aussieCount: 0, panCount: 0, history: [], collection: {}
+      };
+      currentCrates = [];
+      document.getElementById('voucherSelect').value = '0';
+      document.getElementById('voucherCostCheckbox').checked = false;
+      document.getElementById('stageEmptyState').classList.remove('hidden');
+      document.getElementById('stageActiveContent').classList.add('hidden');
+      hideGoldenPanBanner();
+      closeResetModal();
+      saveState();
+      renderAll();
+    }
+
+    window.onload = function () {
+      loadState();
+      document.getElementById('voucherSelect').value = String(state.vouchers || 0);
+      document.getElementById('voucherCostCheckbox').checked = Boolean(state.includeVoucherCost);
+      renderAll();
+    };
+  </script>
+</body>
+</html>
+```
